@@ -31,10 +31,10 @@ const discoverFallback = {
   })),
 }
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api'
+const API_URL = import.meta.env.VITE_API_URL || 'https://rpsite.holines.xyz/api'
 
 /** API d'envoi des e-mails (devis, réservations, contact). */
-const REQUESTS_API_URL = import.meta.env.VITE_REQUESTS_API_URL || 'http://localhost:4100/api'
+const REQUESTS_API_URL = import.meta.env.VITE_REQUESTS_API_URL || 'https://rpsite.holines.xyz/api'
 
 async function sendRequest(
   type: 'contact' | 'reservation' | 'event',
