@@ -8,7 +8,14 @@ import SectionHeading from '@/components/SectionHeading'
 import ImageGallery from '@/components/ImageGallery'
 import { api } from '@/utils/api'
 import { useGalleryImages } from '@/hooks/useGallery'
-import type { SpaTreatment } from '@/types'
+import type { GalleryImage, SpaTreatment } from '@/types'
+
+const fallbackPoolImages: GalleryImage[] = Array.from({ length: 10 }, (_, index) => ({
+  id: `pool-${index + 1}`,
+  src: `/images/Galerie/pb${index + 1}.jpeg`,
+  alt: 'Piscine et jardin',
+  category: 'pool',
+}))
 
 export default function Spa() {
   const { t, i18n } = useTranslation()
@@ -33,8 +40,7 @@ export default function Spa() {
   const [spaTreatments, setSpaTreatments] = useState<SpaTreatment[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const poolImages = useGalleryImages('pool')
-  const spaImages = useGalleryImages('spa')
+  const poolGallery = useGalleryImages('pool')
 
   useEffect(() => {
     async function fetchSpaTreatments() {
@@ -75,7 +81,7 @@ export default function Spa() {
 
   return (
     <>
-      <PageHero image="/images/Photo-Bien-etre-1200.jpg" title={t('spa.heroTitle')} subtitle={t('spa.heroSubtitle')} />
+      <PageHero image="/images/Galerie/pb8.jpeg" title={t('spa.heroTitle')} subtitle={t('spa.heroSubtitle')} />
 
       {/* Pool section */}
       <AnimatedSection className="container-luxe py-20 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -88,8 +94,8 @@ export default function Spa() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <img src="/images/Photo-Spa-et-Detente-2.jpg" alt="Piscine" className="rounded-md aspect-square object-cover" loading="lazy" />
-          <img src="/images/Photo-Gallerie-2-1200.jpg" alt="Piscine et jardin" className="rounded-md aspect-square object-cover mt-8" loading="lazy" />
+          <img src="/images/Galerie/pb1.jpeg" alt="Piscine et jardin" className="w-full h-auto rounded-md" loading="lazy" />
+          <img src="/images/Galerie/pb3.jpeg" alt="Piscine et jardin" className="w-full h-auto rounded-md mt-8" loading="lazy" />
         </div>
       </AnimatedSection>
 
@@ -97,8 +103,8 @@ export default function Spa() {
       <section className="bg-cream py-20 md:py-24">
         <div className="container-luxe grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="order-2 lg:order-1 grid grid-cols-2 gap-4">
-            <img src="/images/Photo-Gallerie-3-1200.jpg" alt="Spa" className="rounded-md aspect-square object-cover" loading="lazy" />
-            <img src="/images/Photo-Gallerie-4-1200.jpg" alt="Ambiance spa" className="rounded-md aspect-square object-cover mt-8" loading="lazy" />
+            <img src="/images/Galerie/pb7.jpeg" alt="Spa" className="w-full h-auto rounded-md" loading="lazy" />
+            <img src="/images/Galerie/pb4.jpeg" alt="Ambiance spa" className="w-full h-auto rounded-md mt-8" loading="lazy" />
           </div>
           <div className="order-1 lg:order-2">
             <div className="section-eyebrow">{t('spa.spaEyebrow')}</div>
@@ -115,8 +121,15 @@ export default function Spa() {
       <AnimatedSection className="container-luxe py-20 md:py-24">
         <SectionHeading title={t('spa.treatmentsTitle')} />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-14 max-w-4xl mx-auto">
-          {spaTreatments.length > 0 ? spaTreatments.map((tr) => (
-            <div key={tr.id} className="border border-gray-200 rounded-md p-5 hover:border-gold-500 transition-colors">
+          {spaTreatments.length > 0 ? spaTreatments.map((tr, index) => (
+            <div
+              key={tr.id}
+              className={`border border-gray-200 rounded-md p-5 hover:border-gold-500 transition-colors ${
+                spaTreatments.length % 2 === 1 && index === spaTreatments.length - 1
+                  ? 'sm:col-span-2 sm:w-1/2 sm:justify-self-center'
+                  : ''
+              }`}
+            >
               <div>
                 <div className="font-medium text-charcoal">{treatmentName(tr)}</div>
                 <div className="text-xs text-gray-500 mt-1">{treatmentDuration(tr)}</div>
@@ -139,7 +152,7 @@ export default function Spa() {
         <div className="container-luxe">
           <SectionHeading eyebrow={t('home.galleryEyebrow')} title={t('spa.heroTitle')} />
           <div className="mt-14 max-w-4xl mx-auto">
-            <ImageGallery images={[...poolImages, ...spaImages]} columns={3} />
+            <ImageGallery images={poolGallery.length > 0 ? poolGallery : fallbackPoolImages} columns={4} centerLastRow />
           </div>
         </div>
       </section>

@@ -236,7 +236,7 @@ const en = {
     activitiesTitle: 'Local Activities',
     activity1Title: 'Rickshaw Tour',
     activity1Text: "Discover the city aboard a colourful pousse-pousse, Antsirabe's iconic mode of transport.",
-    activity2Title: 'Lake Andraikiba',
+    activity2Title: 'Lake Tritriva',
     activity2Text: 'A peaceful crater lake, ideal for a walk or picnic in nature.',
     activity3Title: 'Craft Workshops',
     activity3Text: 'Visit workshops for zebu horn carving, gemstones and miniature car models.',

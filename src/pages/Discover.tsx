@@ -7,7 +7,7 @@ import PageHero from '@/components/PageHero'
 import AnimatedSection from '@/components/AnimatedSection'
 import SectionHeading from '@/components/SectionHeading'
 import ImageGallery from '@/components/ImageGallery'
-import { api, resolveImageUrl } from '@/utils/api'
+import { api } from '@/utils/api'
 import { useGalleryImages } from '@/hooks/useGallery'
 import type { DiscoverItem } from '@/types'
 
@@ -15,6 +15,13 @@ import type { DiscoverItem } from '@/types'
 const icons: Record<string, typeof CarTaxiFront> = {
   CarTaxiFront, Waves, Hammer, Droplets, MapPin, Landmark, Mountain, TreePine, Sparkles, Bus,
 }
+
+const activityImages = [
+  '/images/discover/antsirabe-1.jpg',
+  '/images/discover/antsirabe-2.jpeg',
+  '/images/discover/antsirabe-3.jpg',
+  '/images/discover/garden-1.jpg',
+]
 
 export default function Discover() {
   const { t, i18n } = useTranslation()
@@ -68,12 +75,13 @@ export default function Discover() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-14">
               {activities.map((activity, idx) => {
                 const Icon = icons[activity.icon || ''] ?? Sparkles
+                const image = activityImages[idx]
                 return (
                   <AnimatedSection key={activity.id} delay={idx * 0.1}
                     className="bg-white rounded-md overflow-hidden shadow-card flex flex-col sm:flex-row">
-                    {activity.image && (
+                    {image && (
                       <div className="sm:w-1/3 aspect-[4/3] sm:aspect-auto overflow-hidden">
-                        <img src={resolveImageUrl(activity.image)} alt={title(activity)}
+                        <img src={image} alt={title(activity)}
                           className="w-full h-full object-cover" loading="lazy" />
                       </div>
                     )}
@@ -112,16 +120,6 @@ export default function Discover() {
           <p className="text-gray-600 leading-relaxed">{t('discover.transportText')}</p>
         </div>
       </AnimatedSection>
-
-      {/* Gallery */}
-      <section className="bg-cream py-20 md:py-24">
-        <div className="container-luxe">
-          <SectionHeading eyebrow={t('home.galleryEyebrow')} title={t('discover.heroTitle')} />
-          <div className="mt-14">
-            <ImageGallery images={discoverImages} columns={4} />
-          </div>
-        </div>
-      </section>
     </>
   )
 }
