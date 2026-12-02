@@ -20,7 +20,7 @@ export default {
         charcoal: '#2C2C2C',
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        serif: ['"Inter"', '-apple-system', 'sans-serif'],
         sans: ['"Inter"', '-apple-system', 'sans-serif'],
       },
       letterSpacing: {

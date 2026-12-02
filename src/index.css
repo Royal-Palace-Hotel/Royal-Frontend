@@ -10,6 +10,16 @@ body {
   overflow-x: hidden;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-style: normal;
+}
+
 ::selection {
   background-color: #C9A961;
   color: white;
