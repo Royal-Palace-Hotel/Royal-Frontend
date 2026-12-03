@@ -29,9 +29,7 @@ const sisterHotels = [
 export default function Home() {
   const { t } = useTranslation()
 
-  const homeGallery = useGalleryImages()
-    .filter((img) => ['rooms', 'restaurant', 'pool', 'discover'].includes(img.category))
-    .slice(0, 8)
+  const homeGallery = useGalleryImages('gallery').slice(0, 8)
 
   return (
     <>

@@ -11,10 +11,20 @@ import type { GalleryImage } from '@/types'
 export const galleryImages: GalleryImage[] = [
   { id: 'hero-1', src: '/images/Photo-Gallerie-1-1200.jpg', alt: 'Façade du Royal Palace Antsirabe', category: 'hero' },
 
-  { id: 'room-1', src: '/images/Photo-chambre.jpg', alt: 'Chambre supérieure avec lit confortable', category: 'rooms' },
-  { id: 'room-2', src: '/images/Photo-Bloc-1.jpg', alt: 'Chambre deluxe élégante', category: 'rooms' },
-  { id: 'room-3', src: '/images/Image-GYX72HV.jpg', alt: 'Suite royale avec décoration raffinée', category: 'rooms' },
+  { id: 'room-1', src: '/images/galphotochambre_suites/Photo-chambre.jpeg', alt: 'Chambre supérieure avec lit confortable', category: 'rooms' },
+  { id: 'room-2', src: '/images/galphotochambre_suites/Photo-Bloc-1.jpeg', alt: 'Chambre deluxe élégante', category: 'rooms' },
+  { id: 'room-3', src: '/images/galphotochambre_suites/cocktails-real.jpeg', alt: 'Suite royale avec décoration raffinée', category: 'rooms' },
   { id: 'room-4', src: '/images/Photo-Gallerie-5-1200.jpg', alt: 'Chambre classique lumineuse', category: 'rooms' },
+  { id: 'room-1', src: '/images/galphotochambre_suites/rG_RP extension mai-1036.JPG.jpeg', alt: 'Chambre supérieure avec lit confortable', category: 'rooms' },
+  { id: 'room-2', src: '/images/galphotochambre_suites/rG_RP extension mai-1038.JPG.jpeg', alt: 'Chambre deluxe élégante', category: 'rooms' },
+  { id: 'room-3', src: '/images/galphotochambre_suites/rG_RP extension mai-1049.JPG.jpeg', alt: 'Suite royale avec décoration raffinée', category: 'rooms' },
+  { id: 'room-4', src: '/images/galphotochambre_suites/rG_RP extension mai-1016.JPG.jpeg', alt: 'Chambre classique lumineuse', category: 'rooms' },
+  { id: 'room-1', src: '/images/galphotochambre_suites/TIB_2881 HD.jpg.jpeg', alt: 'Chambre supérieure avec lit confortable', category: 'rooms' },
+  { id: 'room-2', src: '/images/galphotochambre_suites/TIB_2891 HD.jpg.jpeg', alt: 'Chambre deluxe élégante', category: 'rooms' },
+  { id: 'room-3', src: '/images/galphotochambre_suites/TIB_2894 HD.jpg.jpeg', alt: 'Suite royale avec décoration raffinée', category: 'rooms' },
+  { id: 'room-4', src: '/images/galphotochambre_suites/TIB_2896 HD.jpg.jpeg', alt: 'Chambre classique lumineuse', category: 'rooms' },
+  
+  
 
   { id: 'restaurant-1', src: '/images/restaurant/terrace-real.jpg', alt: 'Terrasse du restaurant Royal Palace', category: 'restaurant' },
   { id: 'restaurant-2', src: '/images/restaurant/dish-real.jpg', alt: 'Plat raffiné du restaurant Royal Palace', category: 'restaurant' },
@@ -36,6 +46,13 @@ export const galleryImages: GalleryImage[] = [
   { id: 'discover-4', src: '/images/discover/garden-1.jpg', alt: 'Jardin tropical luxuriant', category: 'discover' },
 
   { id: 'gallery-1', src: '/images/Photo-Gallerie-4-1200.jpg', alt: "Hall d'accueil élégant du Royal Palace", category: 'gallery' },
+  { id: 'gallery-2', src: '/images/Photo-Gallerie-1-1200.jpg', alt: 'Ambiance élégante du Royal Palace', category: 'gallery' },
+  { id: 'gallery-3', src: '/images/Photo-Gallerie-2-1200.jpg', alt: 'Espace détente du Royal Palace', category: 'gallery' },
+  { id: 'gallery-4', src: '/images/Photo-Gallerie-3-1200.jpg', alt: 'Cadre raffiné du Royal Palace', category: 'gallery' },
+  { id: 'gallery-5', src: '/images/Photo-Gallerie-5-1200.jpg', alt: 'Vue intérieure du Royal Palace', category: 'gallery' },
+  { id: 'gallery-6', src: '/images/gallery/lobby-1.jpg', alt: "Hall d'accueil du Royal Palace", category: 'gallery' },
+  { id: 'gallery-7', src: '/images/Photo-chambre.jpg', alt: 'Chambre confortable du Royal Palace', category: 'gallery' },
+  { id: 'gallery-8', src: '/images/Photo-Bloc-1.jpg', alt: 'Espace intérieur du Royal Palace', category: 'gallery' },
 ]
 
 export const getImagesByCategory = (category: GalleryImage['category']) =>
