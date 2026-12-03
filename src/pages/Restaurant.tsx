@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Clock, ChefHat } from 'lucide-react'
 import PageHero from '@/components/PageHero'
@@ -6,28 +5,12 @@ import AnimatedSection from '@/components/AnimatedSection'
 import SectionHeading from '@/components/SectionHeading'
 import { creationGalleryImages } from '../data/creationGallery'
 import { menuSections as localMenuSections } from '../data/menu'
-import { api } from '@/utils/api'
 import { useLanguage } from '@/hooks/useLanguage'
-import type { MenuSection } from '@/types'
 
 export default function Restaurant() {
   const { t } = useTranslation()
   const { lang } = useLanguage()
-  const [menuSections, setMenuSections] = useState<MenuSection[]>(localMenuSections)
-
-  useEffect(() => {
-    let active = true
-
-    async function fetchMenu() {
-      const response = await api.getMenu()
-      if (active && response.data) {
-        setMenuSections(response.data)
-      }
-    }
-
-    void fetchMenu().catch(() => undefined)
-    return () => { active = false }
-  }, [])
+  const menuSections = localMenuSections
 
   const specialties = ['specialty1', 'specialty2', 'specialty3', 'specialty4']
 

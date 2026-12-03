@@ -1,36 +1,3 @@
-import rooms from '@/data/rooms'
-import { menuSections } from '@/data/menu'
-import spaTreatments from '@/data/spa'
-import eventRooms from '@/data/events'
-import galleryImages from '@/data/gallery'
-import { activities, attractionKeys } from '@/data/discover'
-
-/**
- * Repli de la page « Découvrir » quand l'API est injoignable.
- * Les données statiques portent des clés i18n (`activity1Title`) ; on les
- * ramène à la forme de l'API, où `key` vaut `activity1` et le composant
- * reconstruit la clé de traduction.
- */
-const discoverFallback = {
-  activities: activities.map((activity, index) => ({
-    id: activity.id,
-    type: 'activity' as const,
-    key: activity.titleKey.replace(/Title$/, ''),
-    title: null, titleEn: null, text: null, textEn: null,
-    icon: activity.icon,
-    image: activity.image,
-    order: index,
-  })),
-  attractions: attractionKeys.map((key, index) => ({
-    id: key,
-    type: 'attraction' as const,
-    key,
-    title: null, titleEn: null, text: null, textEn: null,
-    icon: null, image: null,
-    order: index,
-  })),
-}
-
 const API_URL = import.meta.env.VITE_API_URL || 'https://rpsite.holines.xyz/api'
 
 /** API d'envoi des e-mails (devis, réservations, contact). */
@@ -163,35 +130,7 @@ async function request<T>(
   return data
 }
 
-/**
- * Pour les pages de contenu (chambres, menu, spa, événements) :
- * si l'API est injoignable ou renvoie une erreur, on utilise les
- * données locales de src/data/ afin que la page s'affiche quand même.
- * Dès que le backend répond, ce sont ses données qui sont utilisées.
- */
-async function withFallback<T>(
-  call: () => Promise<ApiResponse<T>>,
-  fallback: T
-): Promise<ApiResponse<T>> {
-  const response = await call()
-  if (response.error || !response.data) {
-    return { data: fallback }
-  }
-  return response
-}
-
 export const api = {
-  // Content (avec repli sur les données locales)
-  getRooms: () => withFallback(() => request<any[]>('/content/rooms'), rooms as any[]),
-  getMenu: () => withFallback(() => request<any[]>('/content/menu'), menuSections as any[]),
-  getSpa: () => withFallback(() => request<any[]>('/content/spa'), spaTreatments as any[]),
-  getEvents: () => withFallback(() => request<any[]>('/content/events'), eventRooms as any[]),
-  getGallery: () => withFallback(() => request<any[]>('/content/gallery'), galleryImages as any[]),
-  getDiscover: () => withFallback(
-    () => request<{ activities: any[]; attractions: any[] }>('/content/discover'),
-    discoverFallback,
-  ),
-
   // Bookings
   checkAvailability: (data: {
     checkIn: string

@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  BedDouble, CalendarCheck2, Flower2, Images, LayoutDashboard, LogOut, Mail, MapPinned,
-  CalendarRange, Menu as MenuIcon, Sunrise, ScrollText, Send, ShieldCheck, UserCircle, UsersRound,
-  Utensils, X,
+  CalendarCheck2, LayoutDashboard, LogOut, Mail, CalendarRange, Menu as MenuIcon, Sunrise,
+  ScrollText, Send, ShieldCheck, UserCircle, X,
 } from 'lucide-react'
 import { adminApi, AdminUser } from '@/utils/api'
 import Overview from '@/components/admin/Overview'
@@ -19,13 +18,12 @@ import { AccountPanel, AuditPanel } from '@/components/admin/AccountPanel'
 
 type Section =
   | 'overview' | 'day' | 'bookings' | 'availability' | 'room-blocks' | 'contact-messages' | 'subscribers'
-  | 'rooms' | 'menu-sections' | 'menu-items' | 'event-rooms' | 'spa' | 'gallery' | 'discover'
   | 'users' | 'audit' | 'account'
 
 interface NavItem {
   key: Section
   label: string
-  icon: typeof BedDouble
+  icon: typeof CalendarCheck2
   /** Réservé au rôle administrateur. */
   adminOnly?: boolean
 }
@@ -41,18 +39,6 @@ const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
       { key: 'room-blocks', label: 'Périodes bloquées', icon: CalendarRange },
       { key: 'contact-messages', label: 'Messages', icon: Mail },
       { key: 'subscribers', label: 'Newsletter', icon: Send },
-    ],
-  },
-  {
-    title: 'Contenu du site',
-    items: [
-      { key: 'rooms', label: 'Chambres', icon: BedDouble },
-      { key: 'menu-sections', label: 'Carte — sections', icon: Utensils },
-      { key: 'menu-items', label: 'Carte — plats', icon: Utensils },
-      { key: 'spa', label: 'Spa', icon: Flower2 },
-      { key: 'event-rooms', label: 'Salles de réunion', icon: UsersRound },
-      { key: 'gallery', label: 'Galerie photo', icon: Images },
-      { key: 'discover', label: 'Découvrir', icon: MapPinned },
     ],
   },
   {
@@ -73,16 +59,13 @@ const TITLES: Record<Section, string> = {
   'room-blocks': 'Périodes bloquées',
   'contact-messages': 'Messages',
   subscribers: 'Abonnés à la newsletter',
-  rooms: 'Chambres',
-  'menu-sections': 'Carte — sections',
-  'menu-items': 'Carte — plats et boissons',
-  'event-rooms': 'Salles de réunion',
-  spa: 'Soins du spa',
-  gallery: 'Galerie photo',
-  discover: 'Page « Découvrir »',
   users: 'Comptes d’administration',
   audit: 'Journal des actions',
   account: 'Mon compte',
+}
+
+function isSection(value: string | null): value is Section {
+  return value !== null && Object.prototype.hasOwnProperty.call(TITLES, value)
 }
 
 const STORAGE_KEY = 'royal-admin-section'
@@ -92,7 +75,10 @@ export default function AdminDashboard() {
   const [user, setUser] = useState<AdminUser | null>(null)
   const [checkingAuth, setCheckingAuth] = useState(true)
   const [active, setActive] = useState<Section>(
-    () => (localStorage.getItem(STORAGE_KEY) as Section) || 'overview',
+    () => {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      return isSection(saved) ? saved : 'overview'
+    },
   )
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
@@ -134,7 +120,9 @@ export default function AdminDashboard() {
   }
 
   const content = useMemo(() => {
-    if (resources[active]) return <ResourceManager key={active} spec={resources[active]} />
+    if (active === 'room-blocks') {
+      return <ResourceManager key={active} spec={resources['room-blocks']} />
+    }
     switch (active) {
       case 'overview': return <Overview onOpenSection={go} />
       case 'day': return <DayPanel />

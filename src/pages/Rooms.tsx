@@ -15,42 +15,20 @@ import type { Room } from '@/types'
 export default function Rooms() {
   const { t, i18n } = useTranslation()
   const [searchParams] = useSearchParams()
-  const [rooms, setRooms] = useState<Room[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [availability, setAvailability] = useState<Record<string, { availableRooms: number; available: boolean }>>({})
+  const rooms = localRooms
   const checkIn = searchParams.get('checkIn')
   const checkOut = searchParams.get('checkOut')
   const requestedRooms = searchParams.get('rooms')
   const english = i18n.resolvedLanguage?.startsWith('en')
   const localRoomImages = new Map(localRooms.map((room) => [room.translationKey, room.images[0]]))
 
-  /**
-   * Vue et literie, dans l'ordre : ce qui est saisi au back-office, sinon la
-   * traduction livrée pour les quatre chambres d'origine, sinon un tiret.
-   *
-   * Le dernier repli n'est pas décoratif : `t()` renvoie la clé elle-même
-   * quand elle n'existe pas. Sans lui, une chambre créée au back-office
-   * affichait « roomsData.<clé>.view » au visiteur.
-   */
+  /** Vue et literie proviennent des traductions locales du frontend. */
   const detail = (room: Room, field: 'view' | 'bedType') => {
     const saved = english ? room[`${field}En` as const] : room[field]
     if (saved) return saved
     return t(`roomsData.${room.translationKey}.${field}`, { defaultValue: '' }) || '—'
   }
-
-  useEffect(() => {
-    async function fetchRooms() {
-      const response = await api.getRooms()
-      if (response.error) {
-        setError(response.error)
-      } else if (response.data) {
-        setRooms(response.data)
-      }
-      setLoading(false)
-    }
-    fetchRooms()
-  }, [])
 
   /**
    * Un seul appel pour toutes les chambres : le calendrier renvoie les unités
@@ -88,30 +66,6 @@ export default function Rooms() {
       active = false
     }
   }, [checkIn, checkOut, requestedRooms])
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading rooms...</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <p className="text-red-600 mb-4">Failed to load rooms: {error}</p>
-          <button onClick={() => window.location.reload()} className="btn-gold">
-            Retry
-          </button>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <>
