@@ -4,58 +4,32 @@ import { Clock, ChefHat } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import AnimatedSection from '@/components/AnimatedSection'
 import SectionHeading from '@/components/SectionHeading'
-import ImageGallery from '@/components/ImageGallery'
+import { creationGalleryImages } from '../data/creationGallery'
+import { menuSections as localMenuSections } from '../data/menu'
 import { api } from '@/utils/api'
-import { useGalleryImages } from '@/hooks/useGallery'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { MenuSection } from '@/types'
 
 export default function Restaurant() {
   const { t } = useTranslation()
   const { lang } = useLanguage()
-  const [menuSections, setMenuSections] = useState<MenuSection[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const restaurantImages = useGalleryImages('restaurant')
+  const [menuSections, setMenuSections] = useState<MenuSection[]>(localMenuSections)
 
   useEffect(() => {
+    let active = true
+
     async function fetchMenu() {
       const response = await api.getMenu()
-      if (response.error) {
-        setError(response.error)
-      } else if (response.data) {
+      if (active && response.data) {
         setMenuSections(response.data)
       }
-      setLoading(false)
     }
-    fetchMenu()
+
+    void fetchMenu().catch(() => undefined)
+    return () => { active = false }
   }, [])
 
   const specialties = ['specialty1', 'specialty2', 'specialty3', 'specialty4']
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading menu...</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <p className="text-red-600 mb-4">Failed to load menu: {error}</p>
-          <button onClick={() => window.location.reload()} className="btn-gold">
-            Retry
-          </button>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <>
@@ -76,7 +50,7 @@ export default function Restaurant() {
           {[
             { titleKey: 'warmTableTitle', textKey: 'warmTableText', img: '/images/restaurant/terrace-real.jpg' },
             { titleKey: 'dishesTitle', textKey: 'dishesText', img: '/images/restaurant/dish-real.jpg' },
-            { titleKey: 'barTitle', textKey: 'barText', img: '/images/restaurant/cocktails-real.jpg' },
+            { titleKey: 'barTitle', textKey: 'barText', img: '/images/restaurant/Photo_boisson.jpg.jpeg' },
           ].map((item, idx) => (
             <AnimatedSection key={item.titleKey} delay={idx * 0.1} className="bg-white rounded-md overflow-hidden shadow-card">
               <div className="aspect-[4/3] overflow-hidden">
@@ -164,13 +138,32 @@ export default function Restaurant() {
         </div>
       </section>
 
-      {/* Gallery + CTA */}
-      <AnimatedSection className="container-luxe py-20 md:py-24">
-        <SectionHeading title={t('restaurant.ctaTitle')} />
-        <div className="mt-14">
-          <ImageGallery images={restaurantImages.slice(0, 4)} columns={4} />
+      {/* Our Creations Section */}
+      <section className="bg-white border-t border-gray-100 py-20 md:py-24">
+        <div className="container-luxe">
+          <SectionHeading
+            title={t('restaurant.ctaTitle')}
+          />
+
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {creationGalleryImages.map((image, index) => (
+              <div
+                key={image.id}
+                className={`aspect-[4/3] overflow-hidden rounded-md shadow-card ${
+                  creationGalleryImages.length % 4 === 2 && index === creationGalleryImages.length - 2 ? 'lg:col-start-2' : ''
+                }`}
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
         </div>
-      </AnimatedSection>
+      </section>
     </>
   )
 }

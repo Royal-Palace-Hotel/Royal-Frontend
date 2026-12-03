@@ -6,6 +6,7 @@ import { resolveImageUrl } from '@/utils/api'
 
 interface RoomCardProps {
   room: Room
+  imageOverride?: string
   featured?: boolean
   availability?: { availableRooms: number; available: boolean }
 }
@@ -16,7 +17,7 @@ interface RoomCardProps {
  * Displays a room's photo, name/description (via i18n roomsData.<translationKey>),
  * key facts (size, guests, view) with a booking CTA.
  */
-export default function RoomCard({ room, featured = false, availability }: RoomCardProps) {
+export default function RoomCard({ room, imageOverride, featured = false, availability }: RoomCardProps) {
   const { t, i18n } = useTranslation()
   const base = `roomsData.${room.translationKey}`
   const english = i18n.resolvedLanguage?.startsWith('en')
@@ -26,7 +27,7 @@ export default function RoomCard({ room, featured = false, availability }: RoomC
     room.translationKey === 'deluxe' ||
     room.slug === 'chambre-de-luxe' ||
     room.name?.trim().toLocaleLowerCase('fr-FR') === 'chambre de luxe'
-  const image = isDeluxeRoom ? '/images/12.png' : resolveImageUrl(room.images[0])
+  const image = imageOverride ?? (isDeluxeRoom ? '/images/12.png' : resolveImageUrl(room.images[0]))
 
   return (
     <div className="group bg-white shadow-card rounded-md overflow-hidden flex flex-col h-full">

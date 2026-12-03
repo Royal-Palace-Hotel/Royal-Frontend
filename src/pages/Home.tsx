@@ -5,13 +5,14 @@ import Hero from '@/components/Hero'
 import AnimatedSection from '@/components/AnimatedSection'
 import SectionHeading from '@/components/SectionHeading'
 import ImageGallery from '@/components/ImageGallery'
-import { useGalleryImages } from '@/hooks/useGallery'
+import { homeServiceImages } from '@/data/homeServiceImages'
+import { homeGalleryImages } from '@/data/homeGalleryImages'
 
 const services = [
-  { key: 'service1', icon: BedDouble, image: '/images/Photo-chambre.jpg', link: '/chambres-suites' },
-  { key: 'service2', icon: UtensilsCrossed, image: '/images/Photo-Bar-et-Restaurants-1200.jpg', link: '/restaurant' },
-  { key: 'service3', icon: Waves, image: '/images/Photo-Gallerie-2-1200.jpg', link: '/piscine-bien-etre' },
-  { key: 'service4', icon: PartyPopper, image: '/images/Photo-Evenements-1200.jpg', link: '/reunions-evenements' },
+  { key: 'service1', icon: BedDouble, image: homeServiceImages.rooms, link: '/chambres-suites' },
+  { key: 'service2', icon: UtensilsCrossed, image: homeServiceImages.restaurant, link: '/restaurant' },
+  { key: 'service3', icon: Waves, image: homeServiceImages.spa, link: '/piscine-bien-etre' },
+  { key: 'service4', icon: PartyPopper, image: homeServiceImages.events, link: '/reunions-evenements' },
 ]
 
 const highlights = [
@@ -28,10 +29,6 @@ const sisterHotels = [
 
 export default function Home() {
   const { t } = useTranslation()
-
-  const homeGallery = useGalleryImages()
-    .filter((img) => ['rooms', 'restaurant', 'pool', 'discover'].includes(img.category))
-    .slice(0, 8)
 
   return (
     <>
@@ -116,7 +113,7 @@ export default function Home() {
       <AnimatedSection className="container-luxe py-20 md:py-28">
         <SectionHeading eyebrow={t('home.galleryEyebrow')} title={t('home.galleryTitle')} />
         <div className="mt-14">
-          <ImageGallery images={homeGallery} columns={4} />
+          <ImageGallery images={homeGalleryImages} columns={4} />
         </div>
       </AnimatedSection>
 
