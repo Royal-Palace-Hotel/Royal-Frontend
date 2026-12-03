@@ -15,6 +15,14 @@ const poolImages: GalleryImage[] = Array.from({ length: 10 }, (_, index) => ({
   category: 'pool',
 }))
 
+const treatmentBackgrounds: Record<string, string> = {
+  t1: '/images/spa/aromatherapy.jpg',
+  t2: '/images/spa/hot-stones.jpg',
+  t3: '/images/spa/facial-cream.jpg',
+  t4: '/images/spa/body-scrub.jpg',
+  t5: '/images/spa/duo-ritual.jpg',
+}
+
 export default function Spa() {
   const { t, i18n } = useTranslation()
   const english = i18n.resolvedLanguage?.startsWith('en')
@@ -75,25 +83,45 @@ export default function Spa() {
         <SectionHeading title={t('spa.treatmentsTitle')} />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-14 max-w-4xl mx-auto">
           {spaTreatments.length > 0 ? spaTreatments.map((tr, index) => (
-            <div
+            <article
               key={tr.id}
-              className={`border border-gray-200 rounded-md p-5 hover:border-gold-500 transition-colors ${
+              className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-md border border-black/10 p-6 text-white shadow-card ${
                 spaTreatments.length % 2 === 1 && index === spaTreatments.length - 1
                   ? 'sm:col-span-2 sm:w-1/2 sm:justify-self-center'
                   : ''
               }`}
             >
-              <div>
-                <div className="font-medium text-charcoal">{treatmentName(tr)}</div>
-                <div className="text-xs text-gray-500 mt-1">{treatmentDuration(tr)}</div>
+              <img
+                src={treatmentBackgrounds[tr.id] ?? '/images/spa/spa-1.jpg'}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 z-0 bg-gradient-to-t from-black/90 via-black/60 to-black/20"
+              />
+              <div className="relative z-10 rounded-md bg-black/35 p-4 shadow-lg backdrop-blur-[2px]">
+                <h3 className="font-semibold leading-tight text-white text-xl md:text-2xl drop-shadow-sm">
+                  {treatmentName(tr)}
+                </h3>
+                <div className="mt-3 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold tracking-wide text-charcoal shadow">
+                  {treatmentDuration(tr)}
+                </div>
                 {description(tr) && (
-                  <p className="mt-2 max-w-sm text-xs text-gray-500">{description(tr)}</p>
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-white drop-shadow-sm">
+                    {description(tr)}
+                  </p>
                 )}
               </div>
-              <Link to="/contact#booking" className="mt-4 inline-block text-xs text-gold-600 hover:text-gold-700 underline">
+              <Link
+                to={`/contact?spaTreatment=${encodeURIComponent(tr.id)}#booking`}
+                className="relative z-10 mt-4 inline-flex min-h-11 w-fit items-center justify-center rounded-sm bg-gold-500 px-5 py-2.5 text-sm font-semibold text-charcoal shadow transition-colors hover:bg-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
                 {t('spa.bookTreatment')}
               </Link>
-            </div>
+            </article>
           )) : (
             <p className="text-center text-gray-600 col-span-2">Spa treatments not available at the moment.</p>
           )}

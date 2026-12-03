@@ -293,6 +293,12 @@ const en = {
   booking: {
     title: 'Booking',
     subtitle: 'Check availability for your stay',
+    spaTitle: 'Spa treatment request',
+    spaSubtitle: 'Enter your contact details and our team will get back to you to confirm your appointment.',
+    selectedTreatment: 'Requested treatment',
+    treatmentDuration: 'Duration',
+    requestTreatmentButton: 'Request this treatment',
+    spaSuccessMessage: 'Your request for “{{treatment}}” has been sent. Our team will contact you to confirm the appointment.',
     submitted: "Booking request sent! Our team will confirm availability by email within 24 hours.",
     night: 'night',
     nights: 'nights',

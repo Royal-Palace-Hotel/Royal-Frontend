@@ -293,6 +293,12 @@ const fr = {
   booking: {
     title: 'Réservation',
     subtitle: 'Vérifiez la disponibilité pour votre séjour',
+    spaTitle: 'Demande de réservation d’un soin',
+    spaSubtitle: 'Indiquez vos coordonnées ; notre équipe vous recontactera pour confirmer le rendez-vous.',
+    selectedTreatment: 'Soin souhaité',
+    treatmentDuration: 'Durée',
+    requestTreatmentButton: 'Demander ce soin',
+    spaSuccessMessage: 'Votre demande pour le soin « {{treatment}} » a bien été envoyée. Notre équipe vous contactera pour confirmer le rendez-vous.',
     submitted: 'Demande de réservation envoyée ! Notre équipe vous confirmera la disponibilité par e-mail sous 24h.',
     night: 'nuit',
     nights: 'nuits',
