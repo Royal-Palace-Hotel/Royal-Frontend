@@ -20,7 +20,9 @@ export default function Restaurant() {
 
     async function fetchMenu() {
       const response = await api.getMenu()
-      if (active && response.data) setMenuSections(response.data)
+      if (active && response.data) {
+        setMenuSections(response.data)
+      }
     }
 
     void fetchMenu().catch(() => undefined)
@@ -48,7 +50,7 @@ export default function Restaurant() {
           {[
             { titleKey: 'warmTableTitle', textKey: 'warmTableText', img: '/images/restaurant/terrace-real.jpg' },
             { titleKey: 'dishesTitle', textKey: 'dishesText', img: '/images/restaurant/dish-real.jpg' },
-            { titleKey: 'barTitle', textKey: 'barText', img: '/images/restaurant/cocktails-real.jpg' },
+            { titleKey: 'barTitle', textKey: 'barText', img: '/images/restaurant/Photo_boisson.jpg.jpeg' },
           ].map((item, idx) => (
             <AnimatedSection key={item.titleKey} delay={idx * 0.1} className="bg-white rounded-md overflow-hidden shadow-card">
               <div className="aspect-[4/3] overflow-hidden">
@@ -136,17 +138,32 @@ export default function Restaurant() {
         </div>
       </section>
 
-      {/* Galerie ind?pendante, images int?gr?es au frontend */}
-      <AnimatedSection className="container-luxe py-20 md:py-24">
-        <SectionHeading title={t('restaurant.ctaTitle')} />
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {creationGalleryImages.map((image) => (
-            <div key={image.id} className="aspect-[4/3] overflow-hidden rounded-md shadow-card">
-              <img src={image.src} alt={image.alt} className="w-full h-full object-cover" loading="lazy" />
-            </div>
-          ))}
+      {/* Our Creations Section */}
+      <section className="bg-white border-t border-gray-100 py-20 md:py-24">
+        <div className="container-luxe">
+          <SectionHeading
+            title={t('restaurant.ctaTitle')}
+          />
+
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {creationGalleryImages.map((image, index) => (
+              <div
+                key={image.id}
+                className={`aspect-[4/3] overflow-hidden rounded-md shadow-card ${
+                  creationGalleryImages.length % 4 === 2 && index === creationGalleryImages.length - 2 ? 'lg:col-start-2' : ''
+                }`}
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
         </div>
-      </AnimatedSection>
+      </section>
     </>
   )
 }
