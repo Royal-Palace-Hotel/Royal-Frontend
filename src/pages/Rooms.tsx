@@ -7,8 +7,9 @@ import AnimatedSection from '@/components/AnimatedSection'
 import SectionHeading from '@/components/SectionHeading'
 import RoomCard from '@/components/RoomCard'
 import ImageGallery from '@/components/ImageGallery'
+import { roomsGalleryImages } from '../data/roomsGallery'
+import { rooms as localRooms } from '../data/rooms'
 import { api } from '@/utils/api'
-import { useGalleryImages } from '@/hooks/useGallery'
 import type { Room } from '@/types'
 
 export default function Rooms() {
@@ -18,11 +19,11 @@ export default function Rooms() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [availability, setAvailability] = useState<Record<string, { availableRooms: number; available: boolean }>>({})
-  const roomImages = useGalleryImages('rooms')
   const checkIn = searchParams.get('checkIn')
   const checkOut = searchParams.get('checkOut')
   const requestedRooms = searchParams.get('rooms')
   const english = i18n.resolvedLanguage?.startsWith('en')
+  const localRoomImages = new Map(localRooms.map((room) => [room.translationKey, room.images[0]]))
 
   /**
    * Vue et literie, dans l'ordre : ce qui est saisi au back-office, sinon la
@@ -142,7 +143,12 @@ export default function Rooms() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
           {rooms.map((room, idx) => (
             <AnimatedSection key={room.id} delay={idx * 0.08}>
-              <RoomCard room={room} featured={room.id === 'suite'} availability={availability[room.slug]} />
+              <RoomCard
+                room={room}
+                imageOverride={localRoomImages.get(room.translationKey)}
+                featured={room.id === 'suite'}
+                availability={availability[room.slug]}
+              />
             </AnimatedSection>
           ))}
         </div>
@@ -197,7 +203,7 @@ export default function Rooms() {
         <div className="container-luxe">
           <SectionHeading eyebrow={t('home.galleryEyebrow')} title={t('rooms.heroTitle')} />
           <div className="mt-14">
-            <ImageGallery images={roomImages} columns={4} />
+            <ImageGallery images={roomsGalleryImages} columns={4} />
           </div>
         </div>
       </section>
