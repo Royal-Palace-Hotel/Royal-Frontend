@@ -47,7 +47,7 @@ export default function Header() {
         {/* Logo : version claire sur hero transparent, version foncée une fois scrollé */}
         <Link to="/" className="flex items-center shrink-0">
           <img
-            src={transparent ? '/images/logo.png' : '/images/logo-dark.png'}
+            src={transparent ? '/logo.png' : '/images/logo/logoicon.png'}
             alt="Royal Palace Antsirabe"
             className="h-14 md:h-20 w-auto object-contain transition-opacity duration-300"
           />

@@ -7,6 +7,7 @@ import type { GalleryImage } from '@/types'
 interface ImageGalleryProps {
   images: GalleryImage[]
   columns?: 2 | 3 | 4
+  centerLastRow?: boolean
 }
 
 /**
@@ -15,7 +16,7 @@ interface ImageGalleryProps {
  * Responsive image grid with a fullscreen lightbox (prev/next/close,
  * keyboard navigation). Lazy-loads images via native `loading="lazy"`.
  */
-export default function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
+export default function ImageGallery({ images, columns = 3, centerLastRow = false }: ImageGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   const close = useCallback(() => setActiveIndex(null), [])
@@ -47,7 +48,23 @@ export default function ImageGallery({ images, columns = 3 }: ImageGalleryProps)
             key={img.id}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            className="group relative aspect-[4/3] overflow-hidden rounded-md bg-gray-100"
+            className={`group relative aspect-[4/3] overflow-hidden rounded-md bg-gray-100 ${
+              centerLastRow && columns === 4 && images.length % 3 === 1 && idx === images.length - 1
+                ? 'sm:col-start-2'
+                : ''
+            } ${
+              centerLastRow && columns === 4 && images.length % 4 === 1 && idx === images.length - 1
+                ? 'lg:col-start-2'
+                : ''
+            } ${
+              centerLastRow && columns === 4 && images.length % 4 === 2 && idx === images.length - 2
+                ? 'lg:col-start-2'
+                : ''
+            } ${
+              centerLastRow && columns === 4 && images.length % 4 === 2 && idx === images.length - 1
+                ? 'lg:col-start-3'
+                : ''
+            }`}
           >
             <img
               src={resolveImageUrl(img.src)}

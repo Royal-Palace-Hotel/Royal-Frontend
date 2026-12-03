@@ -236,7 +236,7 @@ const fr = {
     activitiesTitle: 'Activités locales',
     activity1Title: 'Tour en pousse-pousse',
     activity1Text: "Découvrez la ville à bord d'un pousse-pousse coloré, moyen de transport emblématique d'Antsirabe.",
-    activity2Title: 'Lac Andraikiba',
+    activity2Title: 'Lac Tritriva',
     activity2Text: 'Un lac de cratère paisible, idéal pour une promenade ou un pique-nique en pleine nature.',
     activity3Title: "Ateliers d'artisanat",
     activity3Text: 'Visitez les ateliers de corne de zébu, de pierres précieuses et de miniatures automobiles.',
