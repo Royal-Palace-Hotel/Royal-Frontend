@@ -130,7 +130,7 @@ const fr = {
     deluxe: {
       name: 'Chambre Deluxe',
       description:
-        'Notre catégorie la plus prestigieuse : espace généreux, balcon privé et finitions haut de gamme pour une expérience 5 étoiles.',
+        'Notre catégorie la plus prestigieuse : espace généreux, balcon privé et finitions haut de gamme pour une expérience d’exception.',
       view: 'Vue piscine',
       bedType: 'Lit king size',
     },
