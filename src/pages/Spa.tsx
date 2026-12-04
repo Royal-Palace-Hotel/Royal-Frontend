@@ -45,33 +45,35 @@ export default function Spa() {
       <PageHero image="/images/Galerie/pb8.jpeg" title={t('spa.heroTitle')} subtitle={t('spa.heroSubtitle')} />
 
       {/* Pool section */}
-      <AnimatedSection className="container-luxe py-20 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <AnimatedSection className="container-luxe grid grid-cols-1 items-center gap-10 py-14 md:gap-14 md:py-16 lg:grid-cols-2">
         <div>
+          <div aria-hidden="true" className="mb-4 h-1 w-14 rounded-full bg-gold-500" />
           <div className="section-eyebrow">{t('spa.poolEyebrow')}</div>
-          <h2 className="section-title mb-5">{t('spa.poolTitle')}</h2>
+          <h2 className="section-title mb-5 lg:text-4xl">{t('spa.poolTitle')}</h2>
           <p className="text-gray-600 leading-relaxed">{t('spa.poolText')}</p>
-          <div className="mt-6 flex items-center gap-3 text-sm text-charcoal">
+          <div className="mt-7 inline-flex flex-wrap items-center gap-3 rounded-full border border-gold-500/20 bg-cream px-4 py-2.5 text-sm text-charcoal">
             <Clock size={16} className="text-gold-500" /> {t('spa.poolHours')}
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <img src="/images/Galerie/pb1.jpeg" alt="Piscine et jardin" className="w-full h-auto rounded-md" loading="lazy" />
-          <img src="/images/Galerie/pb3.jpeg" alt="Piscine et jardin" className="w-full h-auto rounded-md mt-8" loading="lazy" />
+          <img src="/images/Galerie/pb1.jpeg" alt="Piscine et jardin" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card" loading="lazy" />
+          <img src="/images/Galerie/pb3.jpeg" alt="Piscine et jardin" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card lg:mt-8" loading="lazy" />
         </div>
       </AnimatedSection>
 
       {/* Spa section */}
-      <section className="bg-cream py-20 md:py-24">
-        <div className="container-luxe grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="bg-cream py-14 md:py-16">
+        <div className="container-luxe grid grid-cols-1 items-center gap-10 md:gap-14 lg:grid-cols-2">
           <div className="order-2 lg:order-1 grid grid-cols-2 gap-4">
-            <img src="/images/Galerie/pb7.jpeg" alt="Spa" className="w-full h-auto rounded-md" loading="lazy" />
-            <img src="/images/Galerie/pb4.jpeg" alt="Ambiance spa" className="w-full h-auto rounded-md mt-8" loading="lazy" />
+            <img src="/images/Galerie/pb7.jpeg" alt="Spa" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card" loading="lazy" />
+            <img src="/images/Galerie/pb4.jpeg" alt="Ambiance spa" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card lg:mt-8" loading="lazy" />
           </div>
           <div className="order-1 lg:order-2">
+            <div aria-hidden="true" className="mb-4 h-1 w-14 rounded-full bg-gold-500" />
             <div className="section-eyebrow">{t('spa.spaEyebrow')}</div>
-            <h2 className="section-title mb-5">{t('spa.spaTitle')}</h2>
+            <h2 className="section-title mb-5 lg:text-4xl">{t('spa.spaTitle')}</h2>
             <p className="text-gray-600 leading-relaxed">{t('spa.spaText')}</p>
-            <div className="mt-6 flex items-center gap-3 text-sm text-charcoal">
+            <div className="mt-7 inline-flex flex-wrap items-center gap-3 rounded-full border border-gold-500/20 bg-white px-4 py-2.5 text-sm text-charcoal">
               <Clock size={16} className="text-gold-500" /> {t('spa.spaHours')}
             </div>
           </div>

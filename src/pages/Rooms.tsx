@@ -72,8 +72,11 @@ export default function Rooms() {
       <PageHero image="/images/6.jpg" title={t('rooms.heroTitle')} subtitle={t('rooms.heroSubtitle')} />
 
       {/* Intro */}
-      <AnimatedSection className="container-luxe py-20 md:py-24">
-        <SectionHeading eyebrow={t('common.ourStory')} title={t('rooms.introTitle')} text={t('rooms.introText')} />
+      <AnimatedSection className="container-luxe pb-8 pt-14 md:pb-10 md:pt-20">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-gold-500/15 bg-cream/40 px-6 py-8 sm:px-10 md:py-10">
+          <div aria-hidden="true" className="mx-auto mb-5 h-1 w-14 rounded-full bg-gold-500" />
+          <SectionHeading eyebrow={t('common.ourStory')} title={t('rooms.introTitle')} text={t('rooms.introText')} />
+        </div>
       </AnimatedSection>
 
       {/* Amenities */}
