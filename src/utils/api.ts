@@ -4,7 +4,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'https://rpsite.holines.xyz/api'
 const REQUESTS_API_URL = import.meta.env.VITE_REQUESTS_API_URL || 'https://rpsite.holines.xyz/api'
 
 async function sendRequest(
-  type: 'contact' | 'reservation' | 'event',
+  type: 'contact' | 'reservation' | 'event' | 'spa',
   data: Record<string, unknown>,
 ): Promise<ApiResponse<{ ok: boolean }>> {
   let response: Response
@@ -172,6 +172,14 @@ export const api = {
     children: data.children,
     roomId: data.roomId,
   }),
+
+  createSpaRequest: (data: {
+    name: string
+    email: string
+    phone?: string
+    treatment: string
+    duration: string
+  }) => sendRequest('spa', data),
 
   // Contact
   sendContact: (data: {

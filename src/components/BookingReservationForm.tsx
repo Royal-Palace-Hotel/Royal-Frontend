@@ -11,7 +11,11 @@ type Status = 'idle' | 'sending' | 'success' | 'error'
 type ReservationFormData = { name: string; email: string; phone: string }
 type ReservationFormErrors = Partial<Record<keyof ReservationFormData, string>>
 
-export default function BookingReservationForm() {
+interface BookingReservationFormProps {
+  spaTreatment?: { name: string; duration: string }
+}
+
+export default function BookingReservationForm({ spaTreatment }: BookingReservationFormProps) {
   const { t, i18n } = useTranslation()
   const { state } = useBooking()
   const [searchParams] = useSearchParams()
@@ -55,17 +59,25 @@ export default function BookingReservationForm() {
     setStatus('sending')
     setReason('')
     try {
-      const result = await api.createBooking({
-        guestName: form.name.trim(),
-        guestEmail: form.email,
-        guestPhone: form.phone || undefined,
-        checkIn: toInputDate(state.checkIn),
-        checkOut: toInputDate(state.checkOut),
-        rooms: state.rooms,
-        adults: state.adults,
-        children: state.children,
-        roomId: searchParams.get('room') || undefined,
-      })
+      const result = spaTreatment
+        ? await api.createSpaRequest({
+            name: form.name.trim(),
+            email: form.email,
+            phone: form.phone || undefined,
+            treatment: spaTreatment.name,
+            duration: spaTreatment.duration,
+          })
+        : await api.createBooking({
+            guestName: form.name.trim(),
+            guestEmail: form.email,
+            guestPhone: form.phone || undefined,
+            checkIn: toInputDate(state.checkIn),
+            checkOut: toInputDate(state.checkOut),
+            rooms: state.rooms,
+            adults: state.adults,
+            children: state.children,
+            roomId: searchParams.get('room') || undefined,
+          })
 
       if (result.error) {
         setReason(explain(result.error))
@@ -92,18 +104,30 @@ export default function BookingReservationForm() {
   )}`
 
   const inputClass =
-    'w-full border border-gray-300 focus:border-gold-500 focus:ring-1 focus:ring-gold-500/30 px-4 py-3 text-sm outline-none transition-colors bg-white'
+    'w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-charcoal outline-none transition placeholder:text-gray-400 focus:border-gold-500 focus:bg-white focus:ring-4 focus:ring-gold-500/10'
 
   return (
-    <form onSubmit={handleSubmit} className="mt-8 border-t border-gray-200 pt-7 space-y-5">
+    <form onSubmit={handleSubmit} className="mt-8 space-y-6 border-t border-gray-100 pt-7">
       <div>
-        <h3 className="font-serif text-lg mb-1">{t('booking.guestDetails')}</h3>
-        <p className="text-sm text-gray-500">{summary}</p>
+        <h3 className="mb-1 font-serif text-xl text-charcoal">{t('booking.guestDetails')}</h3>
+        {spaTreatment ? (
+          <div className="mt-4 rounded-xl border border-gold-500/20 bg-cream/70 px-5 py-4">
+            <div className="text-xs font-semibold uppercase tracking-widest2 text-gold-700">
+              {t('booking.selectedTreatment')}
+            </div>
+            <div className="mt-1 font-medium text-charcoal">{spaTreatment.name}</div>
+            <div className="mt-1 text-sm text-gray-600">
+              {t('booking.treatmentDuration')}: {spaTreatment.duration}
+            </div>
+          </div>
+        ) : (
+          <p className="text-sm leading-relaxed text-gray-500">{summary}</p>
+        )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="booking-name" className="block text-xs uppercase tracking-widest2 text-gray-500 mb-2">
+          <label htmlFor="booking-name" className="mb-2 block text-xs font-medium uppercase tracking-widest2 text-gray-600">
             {t('contact.nameLabel')} *
           </label>
           <input
@@ -113,11 +137,12 @@ export default function BookingReservationForm() {
             onChange={(event) => update('name', event.target.value)}
             placeholder={t('contact.namePlaceholder')}
             className={inputClass}
+            autoComplete="name"
           />
           {errors.name && <p className="text-red-500 text-xs mt-1">Ce champ est requis</p>}
         </div>
         <div>
-          <label htmlFor="booking-email" className="block text-xs uppercase tracking-widest2 text-gray-500 mb-2">
+          <label htmlFor="booking-email" className="mb-2 block text-xs font-medium uppercase tracking-widest2 text-gray-600">
             {t('contact.emailLabel')} *
           </label>
           <input
@@ -127,13 +152,14 @@ export default function BookingReservationForm() {
             onChange={(event) => update('email', event.target.value)}
             placeholder={t('contact.emailPlaceholder')}
             className={inputClass}
+            autoComplete="email"
           />
           {errors.email && <p className="text-red-500 text-xs mt-1">Adresse e-mail invalide</p>}
         </div>
       </div>
 
       <div>
-        <label htmlFor="booking-phone" className="block text-xs uppercase tracking-widest2 text-gray-500 mb-2">
+        <label htmlFor="booking-phone" className="mb-2 block text-xs font-medium uppercase tracking-widest2 text-gray-600">
           {t('contact.phoneLabel')}
         </label>
         <input
@@ -143,17 +169,24 @@ export default function BookingReservationForm() {
           onChange={(event) => update('phone', event.target.value)}
           placeholder={t('contact.phonePlaceholder')}
           className={inputClass}
+          autoComplete="tel"
         />
         {errors.phone && <p className="text-red-500 text-xs mt-1">Numéro invalide</p>}
       </div>
 
-      <button type="submit" disabled={status === 'sending'} className="btn-gold w-full sm:w-auto disabled:opacity-60">
-        {status === 'sending' ? t('common.sending') : t('booking.confirmButton')}
+      <button type="submit" disabled={status === 'sending'} className="btn-gold w-full rounded-lg sm:w-auto disabled:opacity-60">
+        {status === 'sending'
+          ? t('common.sending')
+          : t(spaTreatment ? 'booking.requestTreatmentButton' : 'booking.confirmButton')}
       </button>
 
       {status === 'success' && (
         <div className="flex items-center gap-2 text-green-700 bg-green-50 border border-green-200 px-4 py-3 rounded text-sm">
-          <CheckCircle size={18} /> {t('booking.successMessage')}
+          <CheckCircle size={18} /> {
+            spaTreatment
+              ? t('booking.spaSuccessMessage', { treatment: spaTreatment.name })
+              : t('booking.successMessage')
+          }
         </div>
       )}
       {status === 'error' && (

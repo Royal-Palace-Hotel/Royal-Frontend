@@ -19,12 +19,15 @@ export default function Restaurant() {
       <PageHero image="/images/Photo-Bar-et-Restaurants-1200.jpg" title={t('restaurant.heroTitle')} subtitle={t('restaurant.heroSubtitle')} />
 
       {/* Section intro */}
-      <AnimatedSection className="container-luxe py-20 md:py-24">
-        <SectionHeading
-          eyebrow={t('restaurant.sectionEyebrow')}
-          title={t('restaurant.sectionTitle')}
-          text={t('restaurant.sectionText')}
-        />
+      <AnimatedSection className="container-luxe pb-8 pt-14 md:pb-10 md:pt-20">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-gold-500/15 bg-cream/40 px-6 py-8 sm:px-10 md:py-10">
+          <div aria-hidden="true" className="mx-auto mb-5 h-1 w-14 rounded-full bg-gold-500" />
+          <SectionHeading
+            eyebrow={t('restaurant.sectionEyebrow')}
+            title={t('restaurant.sectionTitle')}
+            text={t('restaurant.sectionText')}
+          />
+        </div>
       </AnimatedSection>
 
       {/* Warm table + Dishes + Bar (3-column feature) */}
@@ -49,38 +52,46 @@ export default function Restaurant() {
       </section>
 
       {/* Hours + Specialties */}
-      <AnimatedSection className="container-luxe py-20 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-16">
-        <div>
-          <h3 className="font-serif text-2xl mb-6 flex items-center gap-3">
-            <Clock className="text-gold-500" size={24} /> {t('restaurant.hoursTitle')}
-          </h3>
-          <div className="space-y-4">
-            {[
-              ['breakfast', 'breakfastHours'],
-              ['lunch', 'lunchHours'],
-              ['dinner', 'dinnerHours'],
-            ].map(([label, hours]) => (
-              <div key={label} className="flex justify-between border-b border-gray-100 pb-3">
-                <span className="font-medium text-charcoal">{t(`restaurant.${label}`)}</span>
-                <span className="text-gray-600">{t(`restaurant.${hours}`)}</span>
-              </div>
-            ))}
+      <section className="bg-cream py-14 md:py-16">
+        <AnimatedSection className="container-luxe grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-gold-500/10 bg-white p-6 shadow-card sm:p-8">
+            <h3 className="mb-7 flex items-center gap-3 font-serif text-2xl text-charcoal">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream text-gold-600">
+                <Clock size={21} aria-hidden="true" />
+              </span>
+              {t('restaurant.hoursTitle')}
+            </h3>
+            <div className="space-y-0">
+              {[
+                ['breakfast', 'breakfastHours'],
+                ['lunch', 'lunchHours'],
+                ['dinner', 'dinnerHours'],
+              ].map(([label, hours]) => (
+                <div key={label} className="flex items-center justify-between gap-4 border-b border-gray-100 py-4 last:border-0 last:pb-0">
+                  <span className="font-medium text-charcoal">{t(`restaurant.${label}`)}</span>
+                  <span className="whitespace-nowrap text-sm font-medium text-gold-700">{t(`restaurant.${hours}`)}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-        <div>
-          <h3 className="font-serif text-2xl mb-6 flex items-center gap-3">
-            <ChefHat className="text-gold-500" size={24} /> {t('restaurant.specialtiesTitle')}
-          </h3>
-          <ul className="space-y-3">
-            {specialties.map((key) => (
-              <li key={key} className="flex items-center gap-3 text-gray-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0" />
-                {t(`restaurant.${key}`)}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </AnimatedSection>
+          <div className="rounded-2xl border border-gold-500/10 bg-white p-6 shadow-card sm:p-8">
+            <h3 className="mb-7 flex items-center gap-3 font-serif text-2xl text-charcoal">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream text-gold-600">
+                <ChefHat size={21} aria-hidden="true" />
+              </span>
+              {t('restaurant.specialtiesTitle')}
+            </h3>
+            <ul className="space-y-4">
+              {specialties.map((key) => (
+                <li key={key} className="flex items-start gap-3 leading-relaxed text-gray-700">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" aria-hidden="true" />
+                  {t(`restaurant.${key}`)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </AnimatedSection>
+      </section>
 
       {/* Menu */}
       <section className="bg-cream py-20 md:py-24">
@@ -97,25 +108,28 @@ export default function Restaurant() {
             />
           </div>
 
-          <div className="mt-14 max-w-4xl mx-auto space-y-12">
+          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 md:gap-6">
             {menuSections.length > 0 ? menuSections.map((section) => (
-              <div key={section.id}>
-                <h3 className="font-serif text-2xl text-gold-600 mb-6 text-center">
+              <article key={section.id} className="rounded-2xl border border-gold-500/10 bg-white p-5 shadow-card sm:p-7">
+                <div aria-hidden="true" className="mb-4 h-1 w-12 rounded-full bg-gold-500" />
+                <h3 className="mb-4 font-serif text-xl text-charcoal sm:text-2xl">
                   {lang === 'en' ? section.titleEn : section.title}
                 </h3>
-                <div className="space-y-4">
+                <div className="divide-y divide-gray-100">
                   {section.items.map((item) => (
-                    <div key={item.id} className="border-b border-gray-200 pb-3">
-                      <div>
-                        <div className="font-medium text-charcoal">{lang === 'en' ? item.nameEn : item.name}</div>
-                        <div className="text-sm text-gray-500">{lang === 'en' ? item.descriptionEn : item.description}</div>
+                    <div key={item.id} className="py-4 first:pt-0 last:pb-0">
+                      <div className="font-semibold leading-snug text-charcoal">
+                        {lang === 'en' ? item.nameEn : item.name}
+                      </div>
+                      <div className="mt-1 text-sm leading-relaxed text-gray-600">
+                        {lang === 'en' ? item.descriptionEn : item.description}
                       </div>
                     </div>
                   ))}
                 </div>
-              </div>
+              </article>
             )) : (
-              <p className="text-center text-gray-600">Menu not available at the moment.</p>
+              <p className="col-span-full text-center text-gray-600">Menu not available at the moment.</p>
             )}
           </div>
         </div>

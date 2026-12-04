@@ -24,32 +24,42 @@ export default function Discover() {
         expanded
       />
 
-      <AnimatedSection className="container-luxe py-20 md:py-24">
-        <SectionHeading title={t('discover.introTitle')} text={t('discover.introText')} />
+      <AnimatedSection className="container-luxe pb-8 pt-14 md:pb-10 md:pt-20">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-gold-500/15 bg-cream/40 px-6 py-8 sm:px-10 md:py-10">
+          <div aria-hidden="true" className="mx-auto mb-5 h-1 w-14 rounded-full bg-gold-500" />
+          <SectionHeading title={t('discover.introTitle')} text={t('discover.introText')} />
+        </div>
       </AnimatedSection>
 
       {/* Activities */}
       {localActivities.length > 0 && (
-        <section className="bg-cream py-20 md:py-24">
+        <section className="bg-cream py-16 md:py-20">
           <div className="container-luxe">
+            <div aria-hidden="true" className="mx-auto mb-5 h-1 w-14 rounded-full bg-gold-500" />
             <SectionHeading title={t('discover.activitiesTitle')} />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-14">
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-12">
               {localActivities.map((activity, idx) => {
                 const Icon = icons[activity.icon] ?? Sparkles
                 const title = t(`discover.${activity.titleKey}`)
                 return (
                   <AnimatedSection key={activity.id} delay={idx * 0.1}
-                    className="bg-white rounded-md overflow-hidden shadow-card flex flex-col sm:flex-row">
+                    className="group flex flex-col overflow-hidden rounded-xl border border-gold-500/10 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:min-h-[220px] sm:flex-row">
                     {activity.image && (
-                      <div className="sm:w-1/3 aspect-[4/3] sm:aspect-auto overflow-hidden">
-                        <img src={activity.image} alt={title}
-                          className="w-full h-full object-cover" loading="lazy" />
+                      <div className="aspect-[4/3] overflow-hidden sm:aspect-auto sm:w-2/5">
+                        <img
+                          src={activity.image}
+                          alt={title}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                        />
                       </div>
                     )}
-                    <div className="p-6 flex-1">
-                      <Icon className="text-gold-500 mb-3" size={22} aria-hidden="true" />
-                      <h3 className="font-serif text-lg mb-2">{title}</h3>
-                      <p className="text-sm text-gray-600 leading-relaxed">{t(`discover.${activity.textKey}`)}</p>
+                    <div className="flex-1 p-6 sm:p-7">
+                      <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-cream text-gold-600">
+                        <Icon size={20} aria-hidden="true" />
+                      </span>
+                      <h3 className="mb-2 font-serif text-xl text-charcoal">{title}</h3>
+                      <p className="text-sm leading-relaxed text-gray-600">{t(`discover.${activity.textKey}`)}</p>
                     </div>
                   </AnimatedSection>
                 )
@@ -60,23 +70,29 @@ export default function Discover() {
       )}
 
       {/* Nearby attractions + Transport */}
-      <AnimatedSection className="container-luxe py-20 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-16">
-        <div>
-          <h3 className="font-serif text-2xl mb-6 flex items-center gap-3">
-            <MapPin className="text-gold-500" size={24} aria-hidden="true" /> {t('discover.attractionsTitle')}
+      <AnimatedSection className="container-luxe grid grid-cols-1 gap-6 py-14 md:py-16 lg:grid-cols-2">
+        <div className="rounded-2xl border border-gold-500/15 bg-cream/40 p-6 sm:p-8">
+          <h3 className="mb-6 flex items-center gap-3 font-serif text-xl sm:text-2xl">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-gold-500 shadow-sm">
+              <MapPin size={22} aria-hidden="true" />
+            </span>
+            {t('discover.attractionsTitle')}
           </h3>
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {attractionKeys.map((key) => (
-              <li key={key} className="flex items-center gap-3 text-gray-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0" aria-hidden="true" />
+              <li key={key} className="flex items-start gap-3 leading-relaxed text-gray-700">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" aria-hidden="true" />
                 {t(`discover.${key}`)}
               </li>
             ))}
           </ul>
         </div>
-        <div>
-          <h3 className="font-serif text-2xl mb-6 flex items-center gap-3">
-            <Bus className="text-gold-500" size={24} aria-hidden="true" /> {t('discover.transportTitle')}
+        <div className="rounded-2xl border border-gold-500/15 bg-cream/40 p-6 sm:p-8">
+          <h3 className="mb-6 flex items-center gap-3 font-serif text-xl sm:text-2xl">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-gold-500 shadow-sm">
+              <Bus size={22} aria-hidden="true" />
+            </span>
+            {t('discover.transportTitle')}
           </h3>
           <p className="text-gray-600 leading-relaxed">{t('discover.transportText')}</p>
         </div>

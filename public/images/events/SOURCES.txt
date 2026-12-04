@@ -1,0 +1,24 @@
+Images used as backgrounds for the event-equipment cards
+
+These illustrative photographs do not depict the Royal Palace. The following three
+photos are CC0 or Public Domain Mark and suitable for commercial use:
+
+projector-room.jpg — CC0, Nilo Velez
+https://wordpress.org/photos/photo/5176786995/
+
+wifi-router.jpg — CC0
+https://wordpress.org/photos/photo/306663d2a9/
+
+catering-buffet.jpg — CC0, donterase
+https://stocksnap.io/photo/food-catering-GD3RFDBLXX
+
+audio-system-mixer.jpg — “Mackie ONYX-2480, VTC conference room control booth”
+by Bill McCurdy, CC BY-SA 2.0. The card displays this image cropped and includes
+an on-page attribution.
+https://commons.wikimedia.org/wiki/File:Mackie_ONYX-2480,_VTC_conference_room_control_booth.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+The following images are existing photographs already hosted by this website:
+
+equipment4 (air conditioning) — /images/Photo-Bloc-2.webp
+equipment6 (event lighting) — /images/Photo-Evenements-1200.jpg
