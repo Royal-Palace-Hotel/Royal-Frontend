@@ -61,18 +61,38 @@ export default function Spa() {
             <Clock size={16} className="text-gold-500" /> {t('spa.poolHours')}
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          <OptimizedImage src="/images/Galerie/pb1.jpeg" alt="Piscine et jardin" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card" loading="lazy" />
-          <OptimizedImage src="/images/Galerie/pb3.jpeg" alt="Piscine et jardin" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card lg:mt-8" loading="lazy" />
+        <div className="relative mx-auto w-full max-w-xl pb-12 pl-8">
+          <OptimizedImage
+            src="/images/Galerie/pb1.jpeg"
+            alt="Piscine et jardin"
+            className="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl"
+            loading="lazy"
+          />
+          <OptimizedImage
+            src="/images/Galerie/pb8.webp"
+            alt="Piscine du Royal Palace"
+            className="absolute bottom-0 left-0 z-10 aspect-square w-[52%] rounded-2xl border-[6px] border-white object-cover shadow-xl"
+            loading="lazy"
+          />
         </div>
       </AnimatedSection>
 
       {/* Spa section */}
       <section className="bg-cream py-14 md:py-16">
         <div className="container-luxe grid grid-cols-1 items-center gap-10 md:gap-14 lg:grid-cols-2">
-          <div className="order-2 lg:order-1 grid grid-cols-2 gap-4">
-            <OptimizedImage src="/images/Galerie/pb7.jpeg" alt="Spa" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card" loading="lazy" />
-            <OptimizedImage src="/images/Galerie/pb4.jpeg" alt="Ambiance spa" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card lg:mt-8" loading="lazy" />
+          <div className="order-2 relative mx-auto w-full max-w-xl pb-12 pr-8 lg:order-1">
+            <OptimizedImage
+              src="/images/Galerie/pb7.jpeg"
+              alt="Spa"
+              className="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl"
+              loading="lazy"
+            />
+            <OptimizedImage
+              src="/images/Galerie/pb4.jpeg"
+              alt="Ambiance spa"
+              className="absolute bottom-0 right-0 z-10 aspect-square w-[52%] rounded-2xl border-[6px] border-white object-cover shadow-xl"
+              loading="lazy"
+            />
           </div>
           <div className="order-1 lg:order-2">
             <div aria-hidden="true" className="mb-4 h-1 w-14 rounded-full bg-gold-500" />
