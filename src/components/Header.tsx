@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import OptimizedImage from './OptimizedImage'
 import { useTranslation } from 'react-i18next'
 import { Menu, X } from 'lucide-react'
 import LanguageSelector from './LanguageSelector'
@@ -46,7 +47,7 @@ export default function Header() {
       <div className="container-luxe flex items-center justify-between gap-4">
         {/* Logo : version claire sur hero transparent, version foncée une fois scrollé */}
         <Link to="/" className="flex items-center shrink-0">
-          <img
+          <OptimizedImage
             src={transparent ? '/logo.png' : '/images/logo/logoicon.png'}
             alt="Royal Palace Antsirabe"
             className="h-14 md:h-20 w-auto object-contain transition-opacity duration-300"

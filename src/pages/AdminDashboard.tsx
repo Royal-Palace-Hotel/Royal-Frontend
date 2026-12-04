@@ -5,6 +5,7 @@ import {
   ScrollText, Send, ShieldCheck, UserCircle, X,
 } from 'lucide-react'
 import { adminApi, AdminUser } from '@/utils/api'
+import OptimizedImage from '@/components/OptimizedImage'
 import Overview from '@/components/admin/Overview'
 import ResourceManager from '@/components/admin/ResourceManager'
 import { resources } from '@/components/admin/resources'
@@ -140,7 +141,7 @@ export default function AdminDashboard() {
   const sidebar = (
     <>
       <div className="border-b border-gray-200 px-6 py-6">
-        <img src="/images/logo-dark.png" alt="Royal Palace Antsirabe"
+        <OptimizedImage src="/images/logo-dark.png" alt="Royal Palace Antsirabe"
           className="h-14 max-w-full object-contain object-left" />
         <h1 className="mt-3 font-serif text-xl text-charcoal">Administration</h1>
       </div>

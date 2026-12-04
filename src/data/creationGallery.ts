@@ -1,13 +1,13 @@
-import creation01 from '../assets/creation-gallery/creation-01.jpg'
-import creation02 from '../assets/creation-gallery/creation-02.jpg'
-import creation03 from '../assets/creation-gallery/creation-03.jpg'
-import creation04 from '../assets/creation-gallery/creation-04.jpg'
-import creation05 from '../assets/creation-gallery/creation-05.jpg'
-import creation06 from '../assets/creation-gallery/creation-06.jpg'
-import creation07 from '../assets/creation-gallery/creation-07.jpg'
-import creation08 from '../assets/creation-gallery/creation-08.jpg'
-import creation09 from '../assets/creation-gallery/creation-09.jpg'
-import creation10 from '../assets/creation-gallery/creation-10.jpg'
+import creation01 from '../assets/creation-gallery/creation-01.webp'
+import creation02 from '../assets/creation-gallery/creation-02.webp'
+import creation03 from '../assets/creation-gallery/creation-03.webp'
+import creation04 from '../assets/creation-gallery/creation-04.webp'
+import creation05 from '../assets/creation-gallery/creation-05.webp'
+import creation06 from '../assets/creation-gallery/creation-06.webp'
+import creation07 from '../assets/creation-gallery/creation-07.webp'
+import creation08 from '../assets/creation-gallery/creation-08.webp'
+import creation09 from '../assets/creation-gallery/creation-09.webp'
+import creation10 from '../assets/creation-gallery/creation-10.webp'
 
 export interface CreationGalleryImage {
   id: string

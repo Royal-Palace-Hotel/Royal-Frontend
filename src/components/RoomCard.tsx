@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Maximize, Users, BedDouble, Eye } from 'lucide-react'
 import type { Room } from '@/types'
 import { resolveImageUrl } from '@/utils/api'
+import OptimizedImage from './OptimizedImage'
 
 interface RoomCardProps {
   room: Room
@@ -33,7 +34,7 @@ export default function RoomCard({ room, imageOverride, featured = false, availa
     <div className="group bg-white shadow-card rounded-md overflow-hidden flex flex-col h-full">
       {/* Image */}
       <div className="relative aspect-[4/3] overflow-hidden">
-        <img
+        <OptimizedImage
           src={image}
           alt={roomName}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

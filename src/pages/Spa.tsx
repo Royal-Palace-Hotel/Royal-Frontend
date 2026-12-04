@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Clock } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import AnimatedSection from '@/components/AnimatedSection'
+import OptimizedImage from '@/components/OptimizedImage'
 import SectionHeading from '@/components/SectionHeading'
 import ImageGallery from '@/components/ImageGallery'
 import defaultSpaTreatments from '@/data/spa'
@@ -56,8 +57,8 @@ export default function Spa() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <img src="/images/Galerie/pb1.jpeg" alt="Piscine et jardin" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card" loading="lazy" />
-          <img src="/images/Galerie/pb3.jpeg" alt="Piscine et jardin" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card lg:mt-8" loading="lazy" />
+          <OptimizedImage src="/images/Galerie/pb1.jpeg" alt="Piscine et jardin" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card" loading="lazy" />
+          <OptimizedImage src="/images/Galerie/pb3.jpeg" alt="Piscine et jardin" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card lg:mt-8" loading="lazy" />
         </div>
       </AnimatedSection>
 
@@ -65,8 +66,8 @@ export default function Spa() {
       <section className="bg-cream py-14 md:py-16">
         <div className="container-luxe grid grid-cols-1 items-center gap-10 md:gap-14 lg:grid-cols-2">
           <div className="order-2 lg:order-1 grid grid-cols-2 gap-4">
-            <img src="/images/Galerie/pb7.jpeg" alt="Spa" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card" loading="lazy" />
-            <img src="/images/Galerie/pb4.jpeg" alt="Ambiance spa" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card lg:mt-8" loading="lazy" />
+            <OptimizedImage src="/images/Galerie/pb7.jpeg" alt="Spa" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card" loading="lazy" />
+            <OptimizedImage src="/images/Galerie/pb4.jpeg" alt="Ambiance spa" className="aspect-[4/3] w-full rounded-lg object-cover shadow-card lg:mt-8" loading="lazy" />
           </div>
           <div className="order-1 lg:order-2">
             <div aria-hidden="true" className="mb-4 h-1 w-14 rounded-full bg-gold-500" />
@@ -93,7 +94,7 @@ export default function Spa() {
                   : ''
               }`}
             >
-              <img
+              <OptimizedImage
                 src={treatmentBackgrounds[tr.id] ?? '/images/spa/spa-1.jpg'}
                 alt=""
                 aria-hidden="true"

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Clock, ChefHat } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import AnimatedSection from '@/components/AnimatedSection'
+import OptimizedImage from '@/components/OptimizedImage'
 import SectionHeading from '@/components/SectionHeading'
 import { creationGalleryImages } from '../data/creationGallery'
 import { menuSections as localMenuSections } from '../data/menu'
@@ -40,7 +41,7 @@ export default function Restaurant() {
           ].map((item, idx) => (
             <AnimatedSection key={item.titleKey} delay={idx * 0.1} className="bg-white rounded-md overflow-hidden shadow-card">
               <div className="aspect-[4/3] overflow-hidden">
-                <img src={item.img} alt={t(`restaurant.${item.titleKey}`)} className="w-full h-full object-cover" loading="lazy" />
+                <OptimizedImage src={item.img} alt={t(`restaurant.${item.titleKey}`)} className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="p-6">
                 <h3 className="font-serif text-lg mb-2">{t(`restaurant.${item.titleKey}`)}</h3>
@@ -99,7 +100,7 @@ export default function Restaurant() {
           <SectionHeading title={t('restaurant.menuTitle')} text={t('restaurant.menuText')} />
 
           <div className="mt-14 max-w-5xl mx-auto overflow-hidden rounded-md shadow-card bg-white">
-            <img
+            <OptimizedImage
               src="/images/restaurant/menu-snack-hd.png"
               alt={t('restaurant.menuTitle')}
               className="w-full h-auto"
@@ -150,7 +151,7 @@ export default function Restaurant() {
                   creationGalleryImages.length % 4 === 2 && index === creationGalleryImages.length - 2 ? 'lg:col-start-2' : ''
                 }`}
               >
-                <img
+                <OptimizedImage
                   src={image.src}
                   alt={image.alt}
                   className="w-full h-full object-cover"

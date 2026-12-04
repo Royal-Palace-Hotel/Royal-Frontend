@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import BookingBar from './BookingBar'
+import OptimizedImage from './OptimizedImage'
 
 /**
  * Hero
@@ -24,21 +25,16 @@ export default function Hero() {
         {/* Background image — seul ce conteneur est clipé */}
         <div className="absolute inset-0 overflow-hidden">
           {/*
-            Cette image est le plus gros élément du premier affichage : c'est elle
-            qui décide de la vitesse perçue du site. `fetchPriority="high"` la fait
-            passer devant le reste dans la file du navigateur, `width`/`height`
-            réservent sa place pour que la page ne saute pas quand elle arrive, et
-            `loading="eager"` interdit tout report. Un `<link rel="preload">` dans
-            index.html la lance avant même que React ne démarre.
+            Cette image est le plus gros élément du premier affichage. Le preload
+            prioritaire dans index.html démarre sa version WebP avant React,
+            les dimensions réservent sa place et `loading="eager"` évite tout report.
           */}
-          <img
+          <OptimizedImage
             src="/images/hero/hero-building.jpg"
             alt="Royal Palace Antsirabe — façade de l'hôtel"
             width={1382}
             height={745}
             loading="eager"
-            fetchPriority="high"
-            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/50" />
