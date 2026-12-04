@@ -43,7 +43,12 @@ export default function Spa() {
 
   return (
     <>
-      <PageHero image="/images/Galerie/pb8.jpeg" title={t('spa.heroTitle')} subtitle={t('spa.heroSubtitle')} />
+      <PageHero
+        image="/images/Galerie/pb8.jpeg"
+        title={t('spa.heroTitle')}
+        subtitle={t('spa.heroSubtitle')}
+        expanded
+      />
 
       {/* Pool section */}
       <AnimatedSection className="container-luxe grid grid-cols-1 items-center gap-10 py-14 md:gap-14 md:py-16 lg:grid-cols-2">

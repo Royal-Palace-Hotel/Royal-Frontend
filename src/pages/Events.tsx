@@ -99,7 +99,12 @@ export default function Events() {
 
   return (
     <>
-      <PageHero image="/images/Photo-Evenements-1200.jpg" title={t('events.heroTitle')} subtitle={t('events.heroSubtitle')} />
+      <PageHero
+        image="/images/Photo-Evenements-1200.jpg"
+        title={t('events.heroTitle')}
+        subtitle={t('events.heroSubtitle')}
+        expanded
+      />
 
       <AnimatedSection className="container-luxe pb-8 pt-14 md:pb-10 md:pt-20">
         <div className="mx-auto max-w-5xl rounded-2xl border border-gold-500/15 bg-cream/40 px-6 py-8 sm:px-10 md:py-10">
