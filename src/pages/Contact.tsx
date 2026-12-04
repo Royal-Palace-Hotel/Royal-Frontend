@@ -35,11 +35,12 @@ export default function Contact() {
       <section id="booking" className="container-luxe -mt-10 relative z-20">
         <AnimatedSection>
           <BookingProvider>
-            <div className="bg-white rounded-md shadow-soft-lg p-6 md:p-8">
-              <h2 className="font-serif text-xl mb-1">
+            <div className="rounded-2xl border border-white/80 bg-white p-5 shadow-[0_24px_70px_-20px_rgba(25,25,25,0.28)] sm:p-8 md:p-10">
+              <div aria-hidden="true" className="mb-4 h-1 w-12 rounded-full bg-gold-500" />
+              <h2 className="mb-1 font-serif text-2xl text-charcoal">
                 {t(spaTreatment ? 'booking.spaTitle' : 'booking.title')}
               </h2>
-              <p className="text-sm text-gray-500 mb-6">
+              <p className="mb-7 text-sm leading-relaxed text-gray-500">
                 {t(spaTreatment ? 'booking.spaSubtitle' : 'booking.subtitle')}
               </p>
               {!spaTreatment && <BookingBar floating={false} />}
@@ -50,51 +51,58 @@ export default function Contact() {
       </section>
 
       {/* Contact form + info */}
-      <AnimatedSection className="container-luxe py-20 md:py-24 grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <AnimatedSection className="container-luxe grid grid-cols-1 items-start gap-8 py-14 md:py-20 lg:grid-cols-3 lg:gap-10">
         <div className="lg:col-span-2">
           <SectionHeading center={false} title={t('contact.formTitle')} text={t('contact.formText')} />
-          <div className="mt-10">
+          <div className="mt-8 rounded-2xl border border-gray-100 bg-white p-5 shadow-card sm:p-8">
             <ContactForm />
           </div>
         </div>
 
-        <div>
-          <h3 className="font-serif text-xl mb-6">{t('contact.infoTitle')}</h3>
+        <aside className="rounded-2xl border border-gold-500/15 bg-cream/60 p-6 sm:p-8">
+          <div aria-hidden="true" className="mb-4 h-1 w-12 rounded-full bg-gold-500" />
+          <h3 className="mb-7 font-serif text-2xl text-charcoal">{t('contact.infoTitle')}</h3>
           <div className="space-y-6 text-sm">
-            <div className="flex items-start gap-3">
-              <MapPin size={18} className="text-gold-500 mt-0.5 shrink-0" />
+            <div className="flex items-start gap-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-gold-600 shadow-sm">
+                <MapPin size={18} aria-hidden="true" />
+              </span>
               <div>
-                <div className="font-medium text-charcoal">{t('contact.addressLabel')}</div>
-                <div className="text-gray-600">{t('contact.address')}</div>
+                <div className="mb-1 font-semibold text-charcoal">{t('contact.addressLabel')}</div>
+                <div className="leading-relaxed text-gray-600">{t('contact.address')}</div>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Phone size={18} className="text-gold-500 mt-0.5 shrink-0" />
+            <div className="flex items-start gap-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-gold-600 shadow-sm">
+                <Phone size={18} aria-hidden="true" />
+              </span>
               <div>
-                <div className="font-medium text-charcoal">{t('contact.phoneInfoLabel')}</div>
-                <a href="tel:+261344904040" className="text-gray-600 hover:text-gold-600 block">+261 34 49 040 40</a>
-                <a href="tel:+261204449040" className="text-gray-600 hover:text-gold-600 block">+261 20 44 490 40</a>
+                <div className="mb-1 font-semibold text-charcoal">{t('contact.phoneInfoLabel')}</div>
+                <a href="tel:+261344904040" className="block text-gray-600 transition-colors hover:text-gold-600">+261 34 49 040 40</a>
+                <a href="tel:+261204449040" className="block text-gray-600 transition-colors hover:text-gold-600">+261 20 44 490 40</a>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Mail size={18} className="text-gold-500 mt-0.5 shrink-0" />
+            <div className="flex items-start gap-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-gold-600 shadow-sm">
+                <Mail size={18} aria-hidden="true" />
+              </span>
               <div>
-                <div className="font-medium text-charcoal">{t('contact.emailInfoLabel')}</div>
-                <a href="mailto:royalpalace.resa@moov.mg" className="text-gray-600 hover:text-gold-600 block">
+                <div className="mb-1 font-semibold text-charcoal">{t('contact.emailInfoLabel')}</div>
+                <a href="mailto:royalpalace.resa@moov.mg" className="block break-all text-gray-600 transition-colors hover:text-gold-600">
                   royalpalace.resa@moov.mg
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="mt-10">
-            <h3 className="font-serif text-xl mb-4">{t('contact.socialTitle')}</h3>
+          <div className="mt-8 border-t border-gold-500/15 pt-6">
+            <h3 className="mb-4 font-serif text-xl text-charcoal">{t('contact.socialTitle')}</h3>
             <div className="flex items-center gap-4">
               <a
                 href="https://www.facebook.com/hotelroyalpalaceantsirabe"
                 target="_blank"
                 rel="noreferrer"
-                className="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-gold-600 hover:bg-gold-500 hover:text-white transition-colors"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-gold-600 shadow-sm transition-colors hover:bg-gold-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600"
                 aria-label="Facebook"
               >
                 <Facebook size={18} />
@@ -103,14 +111,14 @@ export default function Contact() {
                 href="https://www.instagram.com/hotelroyalpalace_antsirabe/"
                 target="_blank"
                 rel="noreferrer"
-                className="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-gold-600 hover:bg-gold-500 hover:text-white transition-colors"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-gold-600 shadow-sm transition-colors hover:bg-gold-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600"
                 aria-label="Instagram"
               >
                 <Instagram size={18} />
               </a>
             </div>
           </div>
-        </div>
+        </aside>
       </AnimatedSection>
 
       {/* Map */}

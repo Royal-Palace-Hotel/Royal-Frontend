@@ -80,17 +80,20 @@ export default function Rooms() {
       </AnimatedSection>
 
       {/* Amenities */}
-      <section className="bg-cream py-16">
+      <section className="bg-cream py-12 md:py-14">
         <div className="container-luxe">
-          <h3 className="font-serif text-2xl text-center mb-10">{t('rooms.amenitiesTitle')}</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
+          <div aria-hidden="true" className="mx-auto mb-4 h-1 w-12 rounded-full bg-gold-500" />
+          <h3 className="mb-8 text-center font-serif text-2xl text-charcoal">{t('rooms.amenitiesTitle')}</h3>
+          <ul className="mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {(t('rooms.amenities', { returnObjects: true }) as string[]).map((item) => (
-              <div key={item} className="flex items-center gap-2 text-sm text-charcoal">
-                <Check size={16} className="text-gold-500 shrink-0" />
-                {item}
-              </div>
+              <li key={item} className="flex min-h-16 items-center gap-3 rounded-xl border border-gold-500/10 bg-white px-4 py-3 text-sm text-charcoal shadow-sm transition-colors hover:border-gold-500/30">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream text-gold-600">
+                  <Check size={16} aria-hidden="true" />
+                </span>
+                <span className="leading-snug">{item}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { BedDouble, UtensilsCrossed, Waves, PartyPopper, Sparkles, Leaf, HeartHandshake } from 'lucide-react'
+import {
+  BedDouble, UtensilsCrossed, Waves, PartyPopper, Sparkles, Leaf, HeartHandshake, Heart, CalendarDays,
+} from 'lucide-react'
 import Hero from '@/components/Hero'
 import AnimatedSection from '@/components/AnimatedSection'
 import SectionHeading from '@/components/SectionHeading'
@@ -21,6 +23,8 @@ const highlights = [
   { key: 'highlight3', icon: HeartHandshake },
 ]
 
+const offerIcons = [Heart, Sparkles, CalendarDays]
+
 const sisterHotels = [
   { key: 'sister1', image: '/images/homefond.png', url: 'https://hotel-la-colongette.com' },
   { key: 'sister2', image: '/images/marina.png', url: 'https://hotelmarinabeach.com' },
@@ -38,12 +42,15 @@ export default function Home() {
       <div className="h-0 md:h-14" />
 
       {/* Introduction */}
-      <AnimatedSection className="container-luxe py-20 md:py-28">
-        <SectionHeading
-          eyebrow={t('home.introEyebrow')}
-          title={t('home.introTitle')}
-          text={t('home.introText')}
-        />
+      <AnimatedSection className="container-luxe pb-12 pt-14 md:pb-16 md:pt-20">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-gold-500/15 bg-cream/40 px-6 py-8 sm:px-10 md:py-10">
+          <div aria-hidden="true" className="mx-auto mb-5 h-1 w-14 rounded-full bg-gold-500" />
+          <SectionHeading
+            eyebrow={t('home.introEyebrow')}
+            title={t('home.introTitle')}
+            text={t('home.introText')}
+          />
+        </div>
       </AnimatedSection>
 
       {/* Services showcase */}
@@ -91,20 +98,39 @@ export default function Home() {
       </AnimatedSection> */}
 
       {/* Special offers */}
-      <section className="relative py-20 md:py-28 bg-charcoal">
-        <div className="container-luxe">
+      <section className="relative overflow-hidden bg-charcoal py-16 md:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-gold-500/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-gold-500/10 blur-3xl" />
+        <div className="container-luxe relative">
           <SectionHeading eyebrow={t('home.offersEyebrow')} title={t('home.offersTitle')} light />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14">
-            {['offer1', 'offer2', 'offer3'].map((key, idx) => (
-              <AnimatedSection key={key} delay={idx * 0.1} className="border border-white/15 hover:border-gold-500/60 transition-colors p-8 rounded-md">
-                <div className="text-gold-500 text-3xl font-serif mb-4">0{idx + 1}</div>
-                <h3 className="font-serif text-xl text-white mb-3">{t(`home.${key}Title`)}</h3>
-                <p className="text-white/70 text-sm leading-relaxed mb-6">{t(`home.${key}Text`)}</p>
-                <Link to="/contact#booking" className="text-gold-500 text-xs uppercase tracking-widest2 hover:text-gold-400">
-                  {t('common.discoverMore')} →
-                </Link>
-              </AnimatedSection>
-            ))}
+          <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-3 md:gap-6">
+            {['offer1', 'offer2', 'offer3'].map((key, idx) => {
+              const OfferIcon = offerIcons[idx]
+              return (
+                <AnimatedSection
+                  key={key}
+                  delay={idx * 0.1}
+                  className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-6 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-2xl sm:p-8"
+                >
+                  <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent" />
+                  <div className="mb-6 flex items-center justify-between">
+                    <span className="font-serif text-4xl text-gold-400/90">0{idx + 1}</span>
+                    <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/25 bg-gold-400/10 text-gold-400 transition-transform duration-300 group-hover:scale-110">
+                      <OfferIcon size={18} strokeWidth={1.7} />
+                    </span>
+                  </div>
+                  <h3 className="mb-3 font-serif text-xl text-white sm:text-2xl">{t(`home.${key}Title`)}</h3>
+                  <p className="mb-8 flex-1 text-sm leading-relaxed text-white/70">{t(`home.${key}Text`)}</p>
+                  <Link
+                    to="/contact#booking"
+                    className="inline-flex w-fit items-center gap-2 border-b border-gold-400/50 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-gold-400 transition-colors hover:border-gold-300 hover:text-gold-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
+                  >
+                    {t('common.discoverMore')}
+                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                  </Link>
+                </AnimatedSection>
+              )
+            })}
           </div>
         </div>
       </section>

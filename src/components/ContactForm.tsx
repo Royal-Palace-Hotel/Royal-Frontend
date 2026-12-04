@@ -56,58 +56,65 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    'w-full border border-gray-300 focus:border-gold-500 focus:ring-1 focus:ring-gold-500/30 px-4 py-3 text-sm outline-none transition-colors bg-white'
+    'w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-charcoal outline-none transition focus:border-gold-500 focus:bg-white focus:ring-4 focus:ring-gold-500/10 placeholder:text-gray-400'
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="block text-xs uppercase tracking-widest2 text-gray-500 mb-2">
+          <label htmlFor="contact-name" className="mb-2 block text-xs font-medium uppercase tracking-widest2 text-gray-600">
             {t('contact.nameLabel')} *
           </label>
           <input
+            id="contact-name"
             type="text"
             value={form.name}
             onChange={(e) => update('name', e.target.value)}
             placeholder={t('contact.namePlaceholder')}
             className={inputClass}
+            autoComplete="name"
           />
           {errors.name && <p className="text-red-500 text-xs mt-1">Ce champ est requis</p>}
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-widest2 text-gray-500 mb-2">
+          <label htmlFor="contact-email" className="mb-2 block text-xs font-medium uppercase tracking-widest2 text-gray-600">
             {t('contact.emailLabel')} *
           </label>
           <input
+            id="contact-email"
             type="email"
             value={form.email}
             onChange={(e) => update('email', e.target.value)}
             placeholder={t('contact.emailPlaceholder')}
             className={inputClass}
+            autoComplete="email"
           />
           {errors.email && <p className="text-red-500 text-xs mt-1">Adresse e-mail invalide</p>}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="block text-xs uppercase tracking-widest2 text-gray-500 mb-2">
+          <label htmlFor="contact-phone" className="mb-2 block text-xs font-medium uppercase tracking-widest2 text-gray-600">
             {t('contact.phoneLabel')}
           </label>
           <input
+            id="contact-phone"
             type="tel"
             value={form.phone}
             onChange={(e) => update('phone', e.target.value)}
             placeholder={t('contact.phonePlaceholder')}
             className={inputClass}
+            autoComplete="tel"
           />
           {errors.phone && <p className="text-red-500 text-xs mt-1">Numéro invalide</p>}
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-widest2 text-gray-500 mb-2">
+          <label htmlFor="contact-subject" className="mb-2 block text-xs font-medium uppercase tracking-widest2 text-gray-600">
             {t('contact.subjectLabel')}
           </label>
           <input
+            id="contact-subject"
             type="text"
             value={form.subject}
             onChange={(e) => update('subject', e.target.value)}
@@ -118,10 +125,11 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label className="block text-xs uppercase tracking-widest2 text-gray-500 mb-2">
+        <label htmlFor="contact-message" className="mb-2 block text-xs font-medium uppercase tracking-widest2 text-gray-600">
           {t('contact.messageLabel')} *
         </label>
         <textarea
+          id="contact-message"
           rows={5}
           value={form.message}
           onChange={(e) => update('message', e.target.value)}
@@ -131,7 +139,7 @@ export default function ContactForm() {
         {errors.message && <p className="text-red-500 text-xs mt-1">Ce champ est requis</p>}
       </div>
 
-      <button type="submit" disabled={status === 'sending'} className="btn-gold w-full sm:w-auto disabled:opacity-60">
+      <button type="submit" disabled={status === 'sending'} className="btn-gold w-full rounded-lg sm:w-auto disabled:opacity-60">
         {status === 'sending' ? t('common.sending') : t('contact.submitButton')}
       </button>
 
