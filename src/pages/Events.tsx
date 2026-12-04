@@ -1,13 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import {
+  ArrowRight,
   CheckCircle2,
   AlertCircle,
-  Lightbulb,
-  Presentation,
-  Snowflake,
-  UtensilsCrossed,
-  Volume2,
-  Wifi,
+  CalendarDays,
+  Loader2,
+  MessageSquareText,
+  Users,
 } from 'lucide-react'
 import { useState } from 'react'
 import PageHero from '@/components/PageHero'
@@ -18,35 +17,12 @@ import { validateEmail } from '@/utils/helpers'
 import { api } from '@/utils/api'
 
 const equipmentCards = [
-  { key: 'equipment1', 
-    image: '/images/events/projector-room.jpg', 
-    Icon: Presentation, 
-    iconImage: '/images/events/icon/presentation.png' },
-  {
-    key: 'equipment2',
-    image: '/images/events/audio-system-mixer.jpg',
-    Icon: Volume2,
-    iconImage: '/images/events/icon/faible-volume.png',
-  },
-  { key: 'equipment3', image: '/images/events/wifi-router.jpg', Icon: Wifi, iconImage: '/images/events/icon/wifi.png' },
-  {
-    key: 'equipment4',
-    image: '/images/events/climatisation.png',
-    Icon: Snowflake,
-    iconImage: '/images/events/icon/temps.png',
-  },
-  {
-    key: 'equipment5',
-    image: '/images/events/catering-buffet.jpg',
-    Icon: UtensilsCrossed,
-    iconImage: '/images/events/icon/food-restaurant.png',
-  },
-  {
-    key: 'equipment6',
-    image: '/images/Photo-Evenements-1200.jpg',
-    Icon: Lightbulb,
-    iconImage: '/images/events/icon/leger.png',
-  },
+  { key: 'equipment1', image: '/images/events/projector-room.jpg', iconImage: '/images/events/icon/presentation.png' },
+  { key: 'equipment2', image: '/images/events/audio-system-mixer.jpg', iconImage: '/images/events/icon/faible-volume.png' },
+  { key: 'equipment3', image: '/images/events/wifi-router.jpg', iconImage: '/images/events/icon/wifi.png' },
+  { key: 'equipment4', image: '/images/events/climatisation.png', iconImage: '/images/events/icon/temps.png' },
+  { key: 'equipment5', image: '/images/events/catering-buffet.jpg', iconImage: '/images/events/icon/food-restaurant.png' },
+  { key: 'equipment6', image: '/images/Photo-Evenements-1200.jpg', iconImage: '/images/events/icon/leger.png' },
 ] as const
 
 export default function Events() {
@@ -117,14 +93,18 @@ export default function Events() {
   }
 
   const inputClass =
-    'w-full border border-gray-300 focus:border-gold-500 focus:ring-1 focus:ring-gold-500/30 px-4 py-3 text-sm outline-none transition-colors bg-white'
+    'w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-charcoal placeholder:text-gray-400 outline-none transition focus:border-gold-500 focus:bg-white focus:ring-4 focus:ring-gold-500/10'
+  const labelClass = 'mb-2 block text-sm font-medium text-charcoal'
 
   return (
     <>
       <PageHero image="/images/Photo-Evenements-1200.jpg" title={t('events.heroTitle')} subtitle={t('events.heroSubtitle')} />
 
-      <AnimatedSection className="container-luxe py-20 md:py-24">
-        <SectionHeading title={t('events.introTitle')} text={t('events.introText')} />
+      <AnimatedSection className="container-luxe pb-8 pt-14 md:pb-10 md:pt-20">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-gold-500/15 bg-cream/40 px-6 py-8 sm:px-10 md:py-10">
+          <div aria-hidden="true" className="mx-auto mb-5 h-1 w-14 rounded-full bg-gold-500" />
+          <SectionHeading title={t('events.introTitle')} text={t('events.introText')} />
+        </div>
       </AnimatedSection>
 
       {/*
@@ -156,10 +136,10 @@ export default function Events() {
       */}
 
       {/* Equipment */}
-      <AnimatedSection className="container-luxe py-20 md:py-24">
+      <AnimatedSection className="container-luxe pb-20 pt-6 md:pb-24 md:pt-8">
         <SectionHeading title={t('events.equipmentTitle')} />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14 max-w-5xl mx-auto">
-          {equipmentCards.map(({ key, image, Icon, iconImage }) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10 max-w-5xl mx-auto">
+          {equipmentCards.map(({ key, image, iconImage }) => (
             <article
               key={key}
               className="group relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-md border border-black/10 p-6 text-white shadow-card transition-shadow duration-300 hover:shadow-soft-lg sm:min-h-[240px]"
@@ -177,16 +157,7 @@ export default function Events() {
               />
               <div className="relative z-10 flex h-full flex-col justify-between">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-black/35 text-gold-300 shadow-sm backdrop-blur-sm">
-                  {iconImage ? (
-                    <img
-                      src={iconImage}
-                      alt=""
-                      aria-hidden="true"
-                      className="h-9 w-9 object-contain"
-                    />
-                  ) : (
-                    <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
-                  )}
+                  <img src={iconImage} alt="" aria-hidden="true" className="h-9 w-9 object-contain" />
                 </span>
                 <div>
                   <h3 className="mt-8 font-serif text-xl font-semibold leading-snug text-white drop-shadow-md">
@@ -221,86 +192,207 @@ export default function Events() {
       </AnimatedSection>
 
       {/* Quote request form */}
-      <section className="bg-charcoal py-20 md:py-24">
-        <div className="container-luxe max-w-3xl">
-          <SectionHeading title={t('events.formTitle')} text={t('events.formText')} light />
-          {status === 'success' ? (
-            <div className="mt-10 text-center text-gold-400 bg-white/5 border border-gold-500/30 rounded-md p-8">
-              <CheckCircle2 size={32} className="mx-auto mb-3" />
-              {t('contact.successMessage')}
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-10 space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <input
-                  required
-                  placeholder={t('contact.namePlaceholder')}
-                  value={form.name}
-                  onChange={(e) => update('name', e.target.value)}
-                  className={inputClass}
-                />
-                <input
-                  required
-                  type="email"
-                  placeholder={t('contact.emailPlaceholder')}
-                  value={form.email}
-                  onChange={(e) => update('email', e.target.value)}
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <input
-                  type="tel"
-                  placeholder="Téléphone"
-                  value={form.phone}
-                  onChange={(e) => update('phone', e.target.value)}
-                  className={inputClass}
-                />
-                <input
-                  required
-                  type="number"
-                  min={1}
-                  placeholder="Nombre de personnes"
-                  value={form.guestCount}
-                  onChange={(e) => update('guestCount', e.target.value)}
-                  className={inputClass}
-                />
-              </div>
-
-              <input
-                required
-                type="date"
-                value={form.eventDate}
-                onChange={(e) => update('eventDate', e.target.value)}
-                className={inputClass}
-              />
-
-              <textarea
-                required
-                rows={4}
-                placeholder={t('contact.messagePlaceholder')}
-                value={form.message}
-                onChange={(e) => update('message', e.target.value)}
-                className={inputClass}
-              />
-
-              {submitError && (
-                <div
-                  role="alert"
-                  className="flex items-start gap-2 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-md px-4 py-3"
-                >
-                  <AlertCircle size={18} className="shrink-0 mt-0.5" />
-                  <span>{submitError}</span>
-                </div>
-              )}
-
-              <button type="submit" disabled={status === 'sending'} className="btn-gold disabled:opacity-60">
-                {status === 'sending' ? t('common.sending') : t('common.send')}
-              </button>
-            </form>
-          )}
+      <section className="relative isolate overflow-hidden bg-charcoal py-20 md:py-28">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-32 top-0 h-96 w-96 rounded-full bg-gold-500/10 blur-3xl" />
+          <div className="absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-gold-400/5 blur-3xl" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/50 to-transparent" />
         </div>
+
+        <AnimatedSection className="container-luxe relative max-w-6xl">
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:gap-12">
+            <div>
+              <SectionHeading
+                eyebrow={t('events.formEyebrow')}
+                title={t('events.formTitle')}
+                text={t('events.formText')}
+                center={false}
+                light
+              />
+              <div className="mt-7 border-t border-white/15 pt-6">
+                <p className="mb-4 text-sm leading-6 text-white/70">{t('events.formNote')}</p>
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                    <CalendarDays size={18} className="mt-0.5 shrink-0 text-gold-300" aria-hidden="true" />
+                    <div>
+                      <p className="text-sm font-semibold text-white">{t('events.eventDateLabel')}</p>
+                      <p className="mt-1 text-xs leading-5 text-white/60">{t('events.formDateHint')}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                    <Users size={18} className="mt-0.5 shrink-0 text-gold-300" aria-hidden="true" />
+                    <div>
+                      <p className="text-sm font-semibold text-white">{t('events.guestCountLabel')}</p>
+                      <p className="mt-1 text-xs leading-5 text-white/60">{t('events.formGuestsHint')}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                    <MessageSquareText size={18} className="mt-0.5 shrink-0 text-gold-300" aria-hidden="true" />
+                    <div>
+                      <p className="text-sm font-semibold text-white">{t('contact.messageLabel')}</p>
+                      <p className="mt-1 text-xs leading-5 text-white/60">{t('events.formMessageHint')}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-white/70 bg-white shadow-2xl shadow-black/30">
+              <div className="h-1.5 bg-gradient-to-r from-gold-400 via-gold-600 to-gold-400" />
+              <div className="flex items-start gap-4 border-b border-gray-100 px-6 py-6 sm:px-9">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-500/10 text-gold-600">
+                  <CalendarDays size={20} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-serif text-xl font-semibold text-charcoal sm:text-2xl">
+                    {t('events.formCardTitle')}
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-gray-500">{t('events.formCardText')}</p>
+                </div>
+              </div>
+
+              <div className="px-6 py-6 sm:px-9 sm:py-8">
+                {status === 'success' ? (
+                  <div
+                    role="status"
+                    className="flex items-start gap-4 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900 sm:p-6"
+                  >
+                    <CheckCircle2 size={24} className="mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />
+                    <p className="text-sm font-medium leading-6">{t('contact.successMessage')}</p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="event-name" className={labelClass}>
+                          {t('contact.nameLabel')} <span className="text-gold-600">*</span>
+                        </label>
+                        <input
+                          id="event-name"
+                          required
+                          autoComplete="name"
+                          placeholder={t('contact.namePlaceholder')}
+                          value={form.name}
+                          onChange={(e) => update('name', e.target.value)}
+                          className={inputClass}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="event-email" className={labelClass}>
+                          {t('contact.emailLabel')} <span className="text-gold-600">*</span>
+                        </label>
+                        <input
+                          id="event-email"
+                          required
+                          type="email"
+                          autoComplete="email"
+                          placeholder={t('contact.emailPlaceholder')}
+                          value={form.email}
+                          onChange={(e) => update('email', e.target.value)}
+                          className={inputClass}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="event-phone" className={labelClass}>
+                          {t('contact.phoneLabel')}{' '}
+                          <span className="font-normal text-gray-500">({t('events.optionalLabel')})</span>
+                        </label>
+                        <input
+                          id="event-phone"
+                          type="tel"
+                          autoComplete="tel"
+                          placeholder={t('contact.phonePlaceholder')}
+                          value={form.phone}
+                          onChange={(e) => update('phone', e.target.value)}
+                          className={inputClass}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="event-guests" className={labelClass}>
+                          {t('events.guestCountLabel')} <span className="text-gold-600">*</span>
+                        </label>
+                        <input
+                          id="event-guests"
+                          required
+                          type="number"
+                          min={1}
+                          step={1}
+                          inputMode="numeric"
+                          placeholder={t('events.guestCountPlaceholder')}
+                          value={form.guestCount}
+                          onChange={(e) => update('guestCount', e.target.value)}
+                          className={inputClass}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="event-date" className={labelClass}>
+                        {t('events.eventDateLabel')} <span className="text-gold-600">*</span>
+                      </label>
+                      <input
+                        id="event-date"
+                        required
+                        type="date"
+                        value={form.eventDate}
+                        onChange={(e) => update('eventDate', e.target.value)}
+                        className={inputClass}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="event-message" className={labelClass}>
+                        {t('contact.messageLabel')} <span className="text-gold-600">*</span>
+                      </label>
+                      <textarea
+                        id="event-message"
+                        required
+                        rows={5}
+                        placeholder={t('contact.messagePlaceholder')}
+                        value={form.message}
+                        onChange={(e) => update('message', e.target.value)}
+                        className={`${inputClass} resize-y`}
+                      />
+                    </div>
+
+                    {submitError && (
+                      <div
+                        role="alert"
+                        className="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                      >
+                        <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+                        <span>{submitError}</span>
+                      </div>
+                    )}
+
+                    <div className="flex flex-col gap-4 border-t border-gray-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="text-xs leading-5 text-gray-500">
+                        <span className="mr-1 font-semibold text-gold-600">*</span>
+                        {t('events.requiredFieldsNote')}
+                      </p>
+                      <button
+                        type="submit"
+                        disabled={status === 'sending'}
+                        aria-busy={status === 'sending'}
+                        className="btn-gold flex w-full items-center justify-center gap-3 rounded-lg py-4 shadow-md transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                      >
+                        <span>{status === 'sending' ? t('common.sending') : t('common.send')}</span>
+                        {status === 'sending' ? (
+                          <Loader2 size={17} className="animate-spin" aria-hidden="true" />
+                        ) : (
+                          <ArrowRight size={17} aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </AnimatedSection>
       </section>
     </>
   )
