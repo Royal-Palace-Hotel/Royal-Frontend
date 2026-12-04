@@ -224,6 +224,7 @@ const fr = {
     equipment4: 'Climatisation',
     equipment5: 'Service de restauration sur-mesure',
     equipment6: 'Éclairage modulable',
+    imageCredit: 'Photo recadrée :',
     formTitle: 'Demande de devis',
     formText: 'Décrivez-nous votre projet, notre équipe événementielle vous répondra dans les plus brefs délais.',
   },

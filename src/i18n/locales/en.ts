@@ -224,6 +224,7 @@ const en = {
     equipment4: 'Air conditioning',
     equipment5: 'Tailor-made catering service',
     equipment6: 'Adjustable lighting',
+    imageCredit: 'Cropped photo:',
     formTitle: 'Request a Quote',
     formText: 'Tell us about your project, our events team will respond as soon as possible.',
   },
