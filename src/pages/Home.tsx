@@ -4,6 +4,7 @@ import {
   BedDouble, UtensilsCrossed, Waves, PartyPopper, Sparkles, Leaf, HeartHandshake, Heart, CalendarDays,
 } from 'lucide-react'
 import Hero from '@/components/Hero'
+import OptimizedImage from '@/components/OptimizedImage'
 import AnimatedSection from '@/components/AnimatedSection'
 import SectionHeading from '@/components/SectionHeading'
 import ImageGallery from '@/components/ImageGallery'
@@ -62,7 +63,7 @@ export default function Home() {
               <AnimatedSection key={s.key} delay={idx * 0.1}>
                 <Link to={s.link} className="group block bg-white rounded-md overflow-hidden shadow-card h-full">
                   <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
+                    <OptimizedImage
                       src={s.image}
                       alt={t(`home.${s.key}Title`)}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -157,7 +158,7 @@ export default function Home() {
                 className="group block bg-white rounded-md overflow-hidden shadow-card"
               >
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img src={h.image} alt={t(`home.${h.key}Name`)} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                  <OptimizedImage src={h.image} alt={t(`home.${h.key}Name`)} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                 </div>
                 <div className="p-6">
                   <h3 className="font-serif text-lg mb-1">{t(`home.${h.key}Name`)}</h3>
@@ -172,7 +173,7 @@ export default function Home() {
 
       {/* Final CTA */}
       <section className="relative py-24 overflow-hidden">
-        <img src="/images/Photo-Gallerie-2-1200.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <OptimizedImage src="/images/Photo-Gallerie-2-1200.jpg" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/55" />
         <div className="relative z-10 container-luxe text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">{t('home.ctaTitle')}</h2>

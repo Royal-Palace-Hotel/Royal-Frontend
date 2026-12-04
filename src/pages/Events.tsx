@@ -11,6 +11,7 @@ import {
 import { useState } from 'react'
 import PageHero from '@/components/PageHero'
 import AnimatedSection from '@/components/AnimatedSection'
+import OptimizedImage from '@/components/OptimizedImage'
 import SectionHeading from '@/components/SectionHeading'
 import type { EventFormData } from '@/types'
 import { validateEmail } from '@/utils/helpers'
@@ -98,7 +99,12 @@ export default function Events() {
 
   return (
     <>
-      <PageHero image="/images/Photo-Evenements-1200.jpg" title={t('events.heroTitle')} subtitle={t('events.heroSubtitle')} />
+      <PageHero
+        image="/images/Photo-Evenements-1200.jpg"
+        title={t('events.heroTitle')}
+        subtitle={t('events.heroSubtitle')}
+        expanded
+      />
 
       <AnimatedSection className="container-luxe pb-8 pt-14 md:pb-10 md:pt-20">
         <div className="mx-auto max-w-5xl rounded-2xl border border-gold-500/15 bg-cream/40 px-6 py-8 sm:px-10 md:py-10">
@@ -144,7 +150,7 @@ export default function Events() {
               key={key}
               className="group relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-md border border-black/10 p-6 text-white shadow-card transition-shadow duration-300 hover:shadow-soft-lg sm:min-h-[240px]"
             >
-              <img
+              <OptimizedImage
                 src={image}
                 alt=""
                 aria-hidden="true"
@@ -157,7 +163,7 @@ export default function Events() {
               />
               <div className="relative z-10 flex h-full flex-col justify-between">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-black/35 text-gold-300 shadow-sm backdrop-blur-sm">
-                  <img src={iconImage} alt="" aria-hidden="true" className="h-9 w-9 object-contain" />
+                  <OptimizedImage src={iconImage} alt="" aria-hidden="true" className="h-9 w-9 object-contain" />
                 </span>
                 <div>
                   <h3 className="mt-8 font-serif text-xl font-semibold leading-snug text-white drop-shadow-md">

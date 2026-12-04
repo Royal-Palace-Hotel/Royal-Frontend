@@ -1,4 +1,5 @@
 import { resolveImageUrl } from '@/utils/api'
+import OptimizedImage from '@/components/OptimizedImage'
 import type { ResourceSpec } from './ResourceManager'
 
 const price = (row: any) => row.price == null ? '—' : `${row.price} ${row.currency ?? ''}`.trim()
@@ -198,7 +199,7 @@ export const resources: Record<string, ResourceSpec> = {
       {
         label: 'Aperçu',
         value: (row) => (
-          <img src={resolveImageUrl(row.src)} alt="" loading="lazy"
+          <OptimizedImage src={resolveImageUrl(row.src)} alt="" loading="lazy"
             className="h-12 w-16 border border-gray-200 object-cover" />
         ),
       },

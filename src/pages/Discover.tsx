@@ -4,6 +4,7 @@ import {
 } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import AnimatedSection from '@/components/AnimatedSection'
+import OptimizedImage from '@/components/OptimizedImage'
 import SectionHeading from '@/components/SectionHeading'
 import { activities as localActivities, attractionKeys } from '@/data/discover'
 
@@ -46,7 +47,7 @@ export default function Discover() {
                     className="group flex flex-col overflow-hidden rounded-xl border border-gold-500/10 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:min-h-[220px] sm:flex-row">
                     {activity.image && (
                       <div className="aspect-[4/3] overflow-hidden sm:aspect-auto sm:w-2/5">
-                        <img
+                        <OptimizedImage
                           src={activity.image}
                           alt={title}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

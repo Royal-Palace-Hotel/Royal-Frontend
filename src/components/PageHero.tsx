@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import OptimizedImage from './OptimizedImage'
 
 interface PageHeroProps {
   image: string
@@ -17,9 +18,10 @@ interface PageHeroProps {
 export default function PageHero({ image, title, subtitle, preserveAspectRatio = false, expanded = false }: PageHeroProps) {
   return (
     <section className={`relative w-full overflow-hidden mt-0 ${expanded ? 'aspect-video' : 'h-[55vh] min-h-[380px]'} ${preserveAspectRatio ? 'bg-black' : ''}`}>
-      <img
+      <OptimizedImage
         src={image}
         alt={title}
+        loading="eager"
         className={`absolute inset-0 w-full h-full ${preserveAspectRatio ? 'object-contain' : 'object-cover'}`}
       />
       <div className="absolute inset-0 bg-black/45" />

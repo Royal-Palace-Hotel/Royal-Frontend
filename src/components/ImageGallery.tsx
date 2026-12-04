@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { resolveImageUrl } from '@/utils/api'
 import type { GalleryImage } from '@/types'
+import OptimizedImage from './OptimizedImage'
 
 interface ImageGalleryProps {
   images: GalleryImage[]
@@ -66,7 +67,7 @@ export default function ImageGallery({ images, columns = 3, centerLastRow = fals
                 : ''
             }`}
           >
-            <img
+            <OptimizedImage
               src={resolveImageUrl(img.src)}
               alt={img.alt}
               loading="lazy"
