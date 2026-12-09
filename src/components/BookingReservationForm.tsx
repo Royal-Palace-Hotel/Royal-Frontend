@@ -179,6 +179,9 @@ export default function BookingReservationForm({ spaTreatment }: BookingReservat
           ? t('common.sending')
           : t(spaTreatment ? 'booking.requestTreatmentButton' : 'booking.confirmButton')}
       </button>
+      {!spaTreatment && (
+        <p className="text-sm text-gray-500">{t('booking.confirmationNotice')}</p>
+      )}
 
       {status === 'success' && (
         <div className="flex items-center gap-2 text-green-700 bg-green-50 border border-green-200 px-4 py-3 rounded text-sm">

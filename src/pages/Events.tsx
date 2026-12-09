@@ -5,7 +5,6 @@ import {
   AlertCircle,
   CalendarDays,
   Loader2,
-  MessageSquareText,
   Users,
 } from 'lucide-react'
 import { useState } from 'react'
@@ -206,42 +205,14 @@ export default function Events() {
         </div>
 
         <AnimatedSection className="container-luxe relative max-w-6xl">
-          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:gap-12">
-            <div>
-              <SectionHeading
-                eyebrow={t('events.formEyebrow')}
-                title={t('events.formTitle')}
-                text={t('events.formText')}
-                center={false}
-                light
-              />
-              <div className="mt-7 border-t border-white/15 pt-6">
-                <p className="mb-4 text-sm leading-6 text-white/70">{t('events.formNote')}</p>
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                    <CalendarDays size={18} className="mt-0.5 shrink-0 text-gold-300" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-semibold text-white">{t('events.eventDateLabel')}</p>
-                      <p className="mt-1 text-xs leading-5 text-white/60">{t('events.formDateHint')}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                    <Users size={18} className="mt-0.5 shrink-0 text-gold-300" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-semibold text-white">{t('events.guestCountLabel')}</p>
-                      <p className="mt-1 text-xs leading-5 text-white/60">{t('events.formGuestsHint')}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                    <MessageSquareText size={18} className="mt-0.5 shrink-0 text-gold-300" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-semibold text-white">{t('contact.messageLabel')}</p>
-                      <p className="mt-1 text-xs leading-5 text-white/60">{t('events.formMessageHint')}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="mx-auto max-w-3xl">
+            <SectionHeading
+              eyebrow={t('events.formEyebrow')}
+              title={t('events.formTitle')}
+              text={t('events.formText')}
+              center
+              light
+            />
 
             <div className="overflow-hidden rounded-2xl border border-white/70 bg-white shadow-2xl shadow-black/30">
               <div className="h-1.5 bg-gradient-to-r from-gold-400 via-gold-600 to-gold-400" />

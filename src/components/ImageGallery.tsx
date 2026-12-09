@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { resolveImageUrl } from '@/utils/api'
@@ -18,7 +19,10 @@ interface ImageGalleryProps {
  * keyboard navigation). Lazy-loads images via native `loading="lazy"`.
  */
 export default function ImageGallery({ images, columns = 3, centerLastRow = false }: ImageGalleryProps) {
+  const { t } = useTranslation()
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
+
+  const getAlt = useCallback((image: GalleryImage) => image.altKey ? t(image.altKey) : image.alt, [t])
 
   const close = useCallback(() => setActiveIndex(null), [])
   const next = useCallback(() => setActiveIndex((i) => (i === null ? null : (i + 1) % images.length)), [images.length])
@@ -69,7 +73,7 @@ export default function ImageGallery({ images, columns = 3, centerLastRow = fals
           >
             <OptimizedImage
               src={resolveImageUrl(img.src)}
-              alt={img.alt}
+              alt={getAlt(img)}
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
@@ -111,7 +115,7 @@ export default function ImageGallery({ images, columns = 3, centerLastRow = fals
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               src={resolveImageUrl(images[activeIndex].src)}
-              alt={images[activeIndex].alt}
+              alt={getAlt(images[activeIndex])}
               className="max-h-[85vh] max-w-[90vw] object-contain rounded shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />
