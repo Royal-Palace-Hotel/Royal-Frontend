@@ -27,9 +27,9 @@ const highlights = [
 const offerIcons = [Heart, Sparkles, CalendarDays]
 
 const sisterHotels = [
-  { key: 'sister1', image: '/images/homefond.png', url: 'https://hotel-la-colongette.com' },
-  { key: 'sister2', image: '/images/marina.png', url: 'https://hotelmarinabeach.com' },
-  { key: 'sister3', image: '/images/images.jpg', url: 'https://hotel-vezobeach.com' },
+  { key: 'sister1', image: '/images/homefond.png', url: 'https://www.hotel-la-colongette.com' },
+  { key: 'sister2', image: '/images/marina.png', url: 'https://www.hotelmarinabeach.com' },
+  { key: 'sister3', image: '/images/images.jpg', url: 'https://www.hotel-vezobeach.com' },
 ]
 
 export default function Home() {
