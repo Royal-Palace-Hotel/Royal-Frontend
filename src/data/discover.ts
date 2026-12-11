@@ -10,6 +10,6 @@ export const activities = [
   { id: 'a4', titleKey: 'activity4Title', textKey: 'activity4Text', icon: 'Droplets', image: '/images/discover/garden-1.jpg' },
 ]
 
-export const attractionKeys = ['attraction1', 'attraction2', 'attraction3', 'attraction4']
+export const attractionKeys = ['attraction1', 'attraction3', 'attraction4']
 
 export default activities

@@ -43,7 +43,7 @@ export const galleryImages: GalleryImage[] = [
   { id: 'discover-1', src: '/images/discover/antsirabe-1.jpg', alt: "Rue d'Antsirabe avec architecture coloniale", category: 'discover' },
   { id: 'discover-2', src: '/images/discover/antsirabe-2.jpg', alt: 'Paysage des hauts-plateaux malgaches', category: 'discover' },
   { id: 'discover-3', src: '/images/discover/antsirabe-3.jpg', alt: "Vue d'Antsirabe", category: 'discover' },
-  { id: 'discover-4', src: '/images/discover/garden-1.jpg', alt: 'Jardin tropical luxuriant', category: 'discover' },
+  { id: 'discover-4', src: '/images/discover/garden-1.jpg', alt: 'Jardin arboré', category: 'discover' },
 
   { id: 'gallery-1', src: '/images/Photo-chambre.jpg', alt: "Hall d'accueil élégant du Royal Palace", category: 'gallery' },
   { id: 'gallery-2', src: '/images/Photo-Bloc-1.jpg', alt: 'Ambiance élégante du Royal Palace', category: 'gallery' },

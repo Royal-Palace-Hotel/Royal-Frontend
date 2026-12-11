@@ -28,6 +28,7 @@ export interface GalleryImage {
   id: string
   src: string
   alt: string
+  altKey?: string
   category: 'hero' | 'rooms' | 'restaurant' | 'pool' | 'spa' | 'events' | 'discover' | 'gallery'
 }
 

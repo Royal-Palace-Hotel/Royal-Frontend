@@ -62,9 +62,12 @@ export default function Footer() {
               <MapPin size={16} className="mt-0.5 text-gold-500 shrink-0" />
               <span>{t('footer.address')}</span>
             </li>
-            <li className="flex items-center gap-2">
-              <Phone size={16} className="text-gold-500 shrink-0" />
-              <a href="tel:+261344904040" className="hover:text-gold-500 transition-colors">+261 34 49 040 40</a>
+            <li className="flex items-start gap-2">
+              <Phone size={16} className="mt-0.5 text-gold-500 shrink-0" />
+              <div>
+                <a href="tel:+261344904040" className="block hover:text-gold-500 transition-colors">+261 34 49 040 40</a>
+                <a href="tel:+261204449040" className="block hover:text-gold-500 transition-colors">+261 20 44 490 40</a>
+              </div>
             </li>
             <li className="flex items-center gap-2">
               <Mail size={16} className="text-gold-500 shrink-0" />
@@ -89,7 +92,7 @@ export default function Footer() {
                 placeholder={t('footer.newsletterPlaceholder')}
                 className="bg-white/10 border border-white/20 text-sm px-4 py-2.5 w-full focus:outline-none focus:border-gold-500 placeholder:text-white/40"
               />
-              <button type="submit" disabled={subscribing} className="bg-gold-500 hover:bg-gold-600 px-4 text-white transition-colors disabled:opacity-60" aria-label="Subscribe">
+              <button type="submit" disabled={subscribing} className="bg-gold-500 hover:bg-gold-600 px-4 text-white transition-colors disabled:opacity-60" aria-label={t('footer.newsletterButton')} title={t('footer.newsletterButton')}>
                 {subscribing ? '...' : '→'}
               </button>
             </form>
