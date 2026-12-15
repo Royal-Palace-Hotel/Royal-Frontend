@@ -103,7 +103,11 @@ export default function Footer() {
       <div className="border-t border-white/10 py-6">
         <div className="container-luxe flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/50">
           <span>© {new Date().getFullYear()} Royal Palace Antsirabe. {t('footer.rights')}</span>
-          <span>Madagascar</span>
+          <div className="flex items-center gap-3">
+            <Link to="/politique-confidentialite" className="transition-colors hover:text-gold-400">{t('footer.privacyPolicy')}</Link>
+            <span aria-hidden="true">·</span>
+            <span>Madagascar</span>
+          </div>
         </div>
       </div>
     </footer>
