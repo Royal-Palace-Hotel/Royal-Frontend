@@ -10,6 +10,7 @@ import Spa from '@/pages/Spa'
 import Events from '@/pages/Events'
 import Discover from '@/pages/Discover'
 import Contact from '@/pages/Contact'
+import PrivacyPolicy from '@/pages/PrivacyPolicy'
 
 /**
  * Le back-office est chargé à la demande.
@@ -45,6 +46,7 @@ const pageSeo = {
     '/reunions-evenements': ['Réunions & Événements à Antsirabe | Hôtel Royal Palace', 'Organisez séminaires, mariages et réceptions dans les espaces événementiels de l’Hôtel Royal Palace à Antsirabe.'],
     '/decouvrir-antsirabe': ['Découvrir Antsirabe | Hôtel Royal Palace', 'Préparez votre séjour à Antsirabe et découvrez les activités, paysages et lieux à visiter autour de l’Hôtel Royal Palace.'],
     '/contact': ['Contact & Accès | Hôtel Royal Palace Antsirabe', 'Contactez l’Hôtel Royal Palace pour préparer votre séjour, réserver une chambre ou obtenir l’itinéraire vers Antsirabe.'],
+    '/politique-confidentialite': ['Politique de confidentialité | Royal Palace Antsirabe', 'Consultez la politique de confidentialité du Royal Palace Antsirabe et les informations relatives au traitement de vos données personnelles.'],
   },
   en: {
     '/': ['Royal Palace Hotel Antsirabe | Stay, Dining & Spa', 'Stay at Royal Palace, a 3-star hotel in Antsirabe, Madagascar, with rooms, dining, a pool, spa and event spaces.'],
@@ -54,6 +56,7 @@ const pageSeo = {
     '/reunions-evenements': ['Meetings & Events in Antsirabe | Royal Palace Hotel', 'Host meetings, weddings and receptions in the event spaces at Royal Palace Hotel in Antsirabe, Madagascar.'],
     '/decouvrir-antsirabe': ['Discover Antsirabe | Royal Palace Hotel', 'Plan your stay in Antsirabe and explore activities, scenery and places to visit near Royal Palace Hotel.'],
     '/contact': ['Contact & Directions | Royal Palace Hotel Antsirabe', 'Contact Royal Palace Hotel to plan your stay, book a room or get directions to Antsirabe, Madagascar.'],
+    '/politique-confidentialite': ['Privacy Policy | Royal Palace Antsirabe', 'Read the Royal Palace Antsirabe privacy policy and learn how personal information is handled.'],
   },
 } as const
 
@@ -116,6 +119,7 @@ export default function App() {
           <Route path="/reunions-evenements" element={<Events />} />
           <Route path="/decouvrir-antsirabe" element={<Discover />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/politique-confidentialite" element={<PrivacyPolicy />} />
           </Routes>
         </main>
       )}

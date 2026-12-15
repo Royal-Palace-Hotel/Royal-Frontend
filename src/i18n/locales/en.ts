@@ -308,6 +308,7 @@ const en = {
     newsletterPlaceholder: 'Your email address',
     newsletterButton: 'Subscribe',
     rights: 'All rights reserved.',
+    privacyPolicy: 'Privacy policy',
     address: "RN7, Lot 512 C 61 Tsarasaotra, Route d'Ambositra, Antsirabe, Madagascar",
   },
   booking: {
